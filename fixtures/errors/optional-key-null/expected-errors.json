@@ -1,0 +1,22 @@
+[
+  {
+    "code": "invalid_document",
+    "path": "/transforms/0/side"
+  },
+  {
+    "code": "invalid_document",
+    "path": "/transforms/1/sort/0/direction"
+  },
+  {
+    "code": "invalid_document",
+    "path": "/transforms/2/derive/0/expr/args"
+  },
+  {
+    "code": "invalid_document",
+    "path": "/transforms/3/by"
+  },
+  {
+    "code": "invalid_document",
+    "path": "/transforms/4/offset"
+  }
+]

@@ -1,0 +1,145 @@
+name: Release Python
+
+# Publishes json-to-prql to PyPI through trusted publishing (OIDC). No token is stored anywhere.
+#
+#   push to main that changes packages/python/pyproject.toml
+#       builds and checks the package. When PyPI does not have its version yet, publishes it and
+#       pushes the git tag python/v<version>. Otherwise it stops after the checks.
+#       Publishing also needs the repository variable PYPI_RELEASE set to "enabled": the owner
+#       sets it once the trusted publisher exists on PyPI.
+#   run by hand (workflow_dispatch)
+#       a dry run: builds, checks and lists the package. It never publishes and never tags.
+#
+# Do not rename this file or the "pypi" environment of the publish job: PyPI trusts the publisher
+# by this repository, this filename and that environment. See RELEASING.md.
+on:
+  push:
+    branches: [main]
+    paths:
+      - "packages/python/pyproject.toml"
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: release-python
+  cancel-in-progress: false
+
+jobs:
+  build:
+    name: Build
+    if: github.repository == 'json-to-prql/json-to-prql'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    outputs:
+      version: ${{ steps.version.outputs.version }}
+      publish: ${{ steps.plan.outputs.publish }}
+    defaults:
+      run:
+        working-directory: packages/python
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          version: "0.13.x"
+          python-version: "3.15"
+          enable-cache: false
+      - name: Read the version
+        id: version
+        run: |
+          version="$(uv version --short)"
+          if ! [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+((a|b|rc)[0-9]+)?$ ]]; then
+            echo "::error::Unexpected version \"$version\" in pyproject.toml"
+            exit 1
+          fi
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+      - name: Decide whether to publish
+        id: plan
+        env:
+          VERSION: ${{ steps.version.outputs.version }}
+          RELEASE: ${{ vars.PYPI_RELEASE }}
+        run: |
+          status="$(curl --silent --show-error --output /dev/null --write-out '%{http_code}' \
+            "https://pypi.org/pypi/json-to-prql/$VERSION/json")"
+          case "$status" in
+            200) released=true ;;
+            404) released=false ;;
+            *)
+              echo "::error::PyPI answered $status for json-to-prql==$VERSION"
+              exit 1
+              ;;
+          esac
+          publish=false
+          if [[ "$released" == false && "$RELEASE" == enabled &&
+            "$GITHUB_EVENT_NAME" == push && "$GITHUB_REF" == refs/heads/main ]]; then
+            publish=true
+          fi
+          echo "publish=$publish" >> "$GITHUB_OUTPUT"
+          {
+            echo "### json-to-prql $VERSION"
+            echo "- already on PyPI: $released"
+            echo "- event: $GITHUB_EVENT_NAME on $GITHUB_REF"
+            echo "- PYPI_RELEASE: ${RELEASE:-not set}"
+            echo "- this run publishes: $publish"
+          } >> "$GITHUB_STEP_SUMMARY"
+      - run: uv sync --locked
+      - run: uv run ruff format --check .
+      - run: uv run ruff check .
+      - run: uv run mypy
+      - run: uv run pytest -q
+      - run: uv build
+      - name: Check what would be published
+        run: uv run python scripts/check_dist.py
+      - name: List the content of the package
+        run: |
+          uv run python -m zipfile --list dist/*.whl
+          tar --list --gzip --file dist/*.tar.gz
+      - name: Try the wheel outside the project
+        run: |
+          uv run --isolated --no-project --with dist/*.whl \
+            python -c "import json_to_prql; assert json_to_prql.to_prql({'source': 'employees'}) == 'from employees\n'"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: python-dist
+          path: packages/python/dist/
+          if-no-files-found: error
+          retention-days: 7
+
+  publish:
+    name: Publish
+    needs: build
+    if: needs.build.outputs.publish == 'true'
+    runs-on: ubuntu-latest
+    environment: pypi
+    permissions:
+      id-token: write # PyPI trusted publishing (OIDC)
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: python-dist
+          path: dist
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          version: "0.13.x"
+          enable-cache: false
+      - name: Publish to PyPI
+        run: uv publish --trusted-publishing always dist/*
+
+  tag:
+    name: Tag
+    needs: [build, publish]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write # push the git tag
+    steps:
+      - name: Push the tag
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ needs.build.outputs.version }}
+        run: |
+          gh api "repos/$GITHUB_REPOSITORY/git/refs" \
+            --field "ref=refs/tags/python/v$VERSION" \
+            --field "sha=$GITHUB_SHA"

@@ -134,7 +134,7 @@ export function readOptions(options: Options | undefined): Settings {
     };
   if (!isRecord(options)) fail("expected an object");
   known(options, OPTION_KEYS, "options");
-  const policy = options.policy ?? {};
+  const policy = options.policy === undefined ? {} : options.policy;
   if (!isRecord(policy)) fail('"policy" must be an object');
   known(policy, POLICY_KEYS, "policy");
 

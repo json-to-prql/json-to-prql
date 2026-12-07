@@ -20,7 +20,8 @@ For each case, call the library with `input.json` and, when present, `options.js
 - With `expected-errors.json`: validation returns exactly these errors, in this order. Only `code`
   and `path` are compared; messages are free.
 
-Run every case twice when the language allows: with the JSON text and with the decoded value.
+Run every case twice when the language allows: with the JSON text (the content of `input.json` as
+it is on disk) and with the decoded value. `options.json` is always given decoded.
 
 ## `fixture.json`
 

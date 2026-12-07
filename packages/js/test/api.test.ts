@@ -101,6 +101,7 @@ describe("options", () => {
   it.each([
     ["an unknown option", { limit: 1 }],
     ["an unknown policy key", { policy: { max_rows: 1 } }],
+    ["a null policy", { policy: null }],
     ["a bad target", { target: "postgres; drop" }],
     ["a non-boolean flag", { comments: "yes" }],
     ["a zero max_take", { policy: { max_take: 0 } }],

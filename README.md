@@ -65,10 +65,11 @@ And `prqlc` turns it into SQL for your database.
 
 ## Packages
 
-| Language                | Package               | Folder                              |
-| ----------------------- | --------------------- | ----------------------------------- |
-| JavaScript / TypeScript | `@json-to-prql/core`  | [`packages/js`](packages/js/)       |
-| TypeScript types only   | `@json-to-prql/types` | [`packages/types`](packages/types/) |
+| Language                | Package               | Install                           | Folder                                |
+| ----------------------- | --------------------- | --------------------------------- | ------------------------------------- |
+| JavaScript / TypeScript | `@json-to-prql/core`  | `npm install @json-to-prql/core`  | [`packages/js`](packages/js/)         |
+| TypeScript types only   | `@json-to-prql/types` | `npm install @json-to-prql/types` | [`packages/types`](packages/types/)   |
+| Python                  | `json-to-prql`        | `pip install json-to-prql`        | [`packages/python`](packages/python/) |
 
 Other languages will follow. Every implementation produces byte-identical PRQL, checked by a
 shared conformance suite.
@@ -92,6 +93,16 @@ pnpm lint
 pnpm typecheck
 pnpm test
 pnpm build
+```
+
+The Python library uses [uv](https://docs.astral.sh/uv/):
+
+```sh
+cd packages/python
+uv sync
+uv run ruff check . && uv run ruff format --check .
+uv run mypy
+uv run pytest -q
 ```
 
 See [`AGENTS.md`](AGENTS.md) for the rules of the repository and [`RELEASING.md`](RELEASING.md) for
