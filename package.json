@@ -1,0 +1,31 @@
+{
+  "name": "json-to-prql-monorepo",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@12.1.0",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "lint": "biome check .",
+    "format": "biome check --write .",
+    "typecheck": "pnpm -r run typecheck",
+    "test": "pnpm -r run test",
+    "build": "pnpm -r run build",
+    "generate": "node tools/generate.mjs",
+    "fixtures:bless": "pnpm --filter json-to-prql build && node tools/bless-fixtures.mjs",
+    "check:spec": "node tools/check-spec.mjs",
+    "check:fixtures": "node tools/check-fixtures.mjs",
+    "check": "pnpm check:spec && pnpm check:fixtures"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.6.10",
+    "@types/node": "26.6.11",
+    "ajv": "8.20.0",
+    "json-schema-to-typescript": "16.0.0",
+    "prqlc": "0.13.14",
+    "tsdown": "0.23.8",
+    "typescript": "7.0.2",
+    "vitest": "5.1.2"
+  }
+}
