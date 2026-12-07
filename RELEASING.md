@@ -4,9 +4,9 @@ To release a package, change `version` in its `package.json`, update its `CHANGE
 to `main`. The `Release` workflow does the rest: it publishes every package whose version is not on
 npm yet and tags the commit.
 
-| Package | Folder | Tag created |
-|---|---|---|
-| `json-to-prql` (npm) | `packages/js` | `js/v<version>` |
+| Package                     | Folder           | Tag created        |
+| --------------------------- | ---------------- | ------------------ |
+| `json-to-prql` (npm)        | `packages/js`    | `js/v<version>`    |
 | `@json-to-prql/types` (npm) | `packages/types` | `types/v<version>` |
 
 A published version can never be replaced: fix forward with a new patch version.
@@ -27,12 +27,12 @@ packages and executes `npm publish --dry-run`. Nothing is published.
 The workflow publishes through npm **trusted publishing** (OIDC); there is no token to store. For
 each package, in its settings on npmjs.com, add a trusted publisher:
 
-| Field | Value |
-|---|---|
-| Publisher | GitHub Actions |
+| Field                | Value          |
+| -------------------- | -------------- |
+| Publisher            | GitHub Actions |
 | Organization or user | `json-to-prql` |
-| Repository | `json-to-prql` |
-| Workflow filename | `release.yml` |
-| Environment | (empty) |
+| Repository           | `json-to-prql` |
+| Workflow filename    | `release.yml`  |
+| Environment          | (empty)        |
 
 Until this is done for a package, its publish step fails and nothing is released.
