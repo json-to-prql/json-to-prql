@@ -1,0 +1,148 @@
+name: Release Rust
+
+# Publishes json-to-prql to crates.io through trusted publishing (OIDC). No token is stored
+# anywhere.
+#
+#   push to main that changes packages/rust/Cargo.toml
+#       checks and packages the crate. When crates.io does not have its version yet, publishes it
+#       and pushes the git tag rust/v<version>. Otherwise it stops after the checks.
+#       Publishing also needs the repository variable CRATES_RELEASE set to "enabled": the owner
+#       sets it once the trusted publisher exists on crates.io.
+#   run by hand (workflow_dispatch)
+#       a dry run: checks, packages and lists the crate. It never publishes and never tags.
+#
+# Do not rename this file or the "crates-io" environment of the publish job: crates.io trusts the
+# publisher by this repository, this filename and that environment. See RELEASING.md.
+on:
+  push:
+    branches: [main]
+    paths:
+      - "packages/rust/Cargo.toml"
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: release-rust
+  cancel-in-progress: false
+
+env:
+  CARGO_TERM_COLOR: always
+
+jobs:
+  build:
+    name: Build
+    if: github.repository == 'json-to-prql/json-to-prql'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    outputs:
+      version: ${{ steps.version.outputs.version }}
+      publish: ${{ steps.plan.outputs.publish }}
+    defaults:
+      run:
+        working-directory: packages/rust
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - name: Install the toolchain
+        run: |
+          rustup toolchain install stable --profile minimal --component rustfmt,clippy --no-self-update
+          rustup default stable
+      - name: Read the version
+        id: version
+        run: |
+          version="$(cargo metadata --locked --no-deps --format-version 1 |
+            jq --raw-output '.packages[] | select(.name == "json-to-prql") | .version')"
+          if ! [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+(-(alpha|beta|rc)\.[0-9]+)?$ ]]; then
+            echo "::error::Unexpected version \"$version\" in Cargo.toml"
+            exit 1
+          fi
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+      - name: Decide whether to publish
+        id: plan
+        env:
+          VERSION: ${{ steps.version.outputs.version }}
+          RELEASE: ${{ vars.CRATES_RELEASE }}
+        run: |
+          status="$(curl --silent --show-error --output /dev/null --write-out '%{http_code}' \
+            --user-agent 'json-to-prql-release-workflow' \
+            "https://crates.io/api/v1/crates/json-to-prql/$VERSION")"
+          case "$status" in
+            200) released=true ;;
+            404) released=false ;;
+            *)
+              echo "::error::crates.io answered $status for json-to-prql@$VERSION"
+              exit 1
+              ;;
+          esac
+          publish=false
+          if [[ "$released" == false && "$RELEASE" == enabled &&
+            "$GITHUB_EVENT_NAME" == push && "$GITHUB_REF" == refs/heads/main ]]; then
+            publish=true
+          fi
+          echo "publish=$publish" >> "$GITHUB_OUTPUT"
+          {
+            echo "### json-to-prql $VERSION"
+            echo "- already on crates.io: $released"
+            echo "- event: $GITHUB_EVENT_NAME on $GITHUB_REF"
+            echo "- CRATES_RELEASE: ${RELEASE:-not set}"
+            echo "- this run publishes: $publish"
+          } >> "$GITHUB_STEP_SUMMARY"
+      - run: cargo fmt --check
+      - run: cargo clippy --all-targets --locked -- -D warnings
+      - run: cargo test --locked
+      - name: Build the documentation
+        env:
+          RUSTDOCFLAGS: -D warnings
+        run: cargo doc --no-deps --locked
+      - name: Check what would be published
+        run: scripts/check-package.sh
+      - name: List the content of the crate
+        run: cargo package --list --locked
+      - name: Package the crate and build it as crates.io would receive it
+        run: cargo package --locked
+
+  publish:
+    name: Publish
+    needs: build
+    if: needs.build.outputs.publish == 'true'
+    runs-on: ubuntu-latest
+    environment: crates-io
+    permissions:
+      contents: read
+      id-token: write # crates.io trusted publishing (OIDC)
+    defaults:
+      run:
+        working-directory: packages/rust
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - name: Install the toolchain
+        run: |
+          rustup toolchain install stable --profile minimal --no-self-update
+          rustup default stable
+      - uses: rust-lang/crates-io-auth-action@3268eb413133e2960fa4ae0e963ca76380c54cd9 # v1.0.6
+        id: auth
+      - name: Publish to crates.io
+        env:
+          CARGO_REGISTRY_TOKEN: ${{ steps.auth.outputs.token }}
+        run: cargo publish --locked
+
+  tag:
+    name: Tag
+    needs: [build, publish]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write # push the git tag
+    steps:
+      - name: Push the tag
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ needs.build.outputs.version }}
+        run: |
+          gh api "repos/$GITHUB_REPOSITORY/git/refs" \
+            --field "ref=refs/tags/rust/v$VERSION" \
+            --field "sha=$GITHUB_SHA"

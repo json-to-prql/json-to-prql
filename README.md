@@ -70,6 +70,7 @@ And `prqlc` turns it into SQL for your database.
 | JavaScript / TypeScript | `@json-to-prql/core`  | `npm install @json-to-prql/core`  | [`packages/js`](packages/js/)         |
 | TypeScript types only   | `@json-to-prql/types` | `npm install @json-to-prql/types` | [`packages/types`](packages/types/)   |
 | Python                  | `json-to-prql`        | `pip install json-to-prql`        | [`packages/python`](packages/python/) |
+| Rust                    | `json-to-prql`        | `cargo add json-to-prql`          | [`packages/rust`](packages/rust/)     |
 
 Other languages will follow. Every implementation produces byte-identical PRQL, checked by a
 shared conformance suite.
@@ -103,6 +104,15 @@ uv sync
 uv run ruff check . && uv run ruff format --check .
 uv run mypy
 uv run pytest -q
+```
+
+The Rust library uses Cargo:
+
+```sh
+cd packages/rust
+cargo fmt --check
+cargo clippy --all-targets -- -D warnings
+cargo test
 ```
 
 See [`AGENTS.md`](AGENTS.md) for the rules of the repository and [`RELEASING.md`](RELEASING.md) for

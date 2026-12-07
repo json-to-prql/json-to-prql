@@ -80,7 +80,8 @@ function recordsAt(context: Context, value: Record_, path: Path): Source | undef
     // Object keys have no portable order, so the columns are sorted by code point.
     const keys = keysOf(record).sort(text.compare);
     columns ??= keys;
-    if (keys.join("\u0000") !== columns.join("\u0000")) {
+    const expected = columns;
+    if (keys.length !== expected.length || keys.some((key, at) => key !== expected[at])) {
       context.report.add("invalid_document", at, "Every record must have the same keys");
       return undefined;
     }
