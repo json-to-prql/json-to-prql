@@ -1,0 +1,18 @@
+{
+  "source": "employees",
+  "transforms": [
+    {
+      "group": [
+        "a"
+      ],
+      "transforms": [
+        {
+          "join": "x",
+          "using": [
+            "a"
+          ]
+        }
+      ]
+    }
+  ]
+}

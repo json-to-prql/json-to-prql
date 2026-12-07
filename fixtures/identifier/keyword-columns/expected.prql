@@ -1,0 +1,2 @@
+from events
+select {this.`case`, this.`type`, this.`let`, this.`null`, this.`true`}

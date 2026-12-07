@@ -1,0 +1,21 @@
+{
+  "source": {
+    "records": [
+      {
+        "id": 1,
+        "born": {
+          "date": "1990-05-17"
+        },
+        "starts": {
+          "time": "08:30"
+        },
+        "seen": {
+          "timestamp": "2024-01-01T10:00:00Z"
+        },
+        "score": 1.5,
+        "active": true,
+        "note": null
+      }
+    ]
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "policy": {
+    "required_filters": [
+      {
+        "table": "departments",
+        "filter": {
+          "field": "tenant_id",
+          "operator": "==",
+          "value": 42
+        }
+      }
+    ]
+  }
+}

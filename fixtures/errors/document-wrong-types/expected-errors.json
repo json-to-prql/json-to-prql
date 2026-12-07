@@ -1,0 +1,14 @@
+[
+  {
+    "code": "invalid_document",
+    "path": "/let"
+  },
+  {
+    "code": "invalid_document",
+    "path": "/name"
+  },
+  {
+    "code": "invalid_document",
+    "path": "/transforms"
+  }
+]

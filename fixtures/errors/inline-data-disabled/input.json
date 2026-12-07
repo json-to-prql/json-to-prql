@@ -1,0 +1,26 @@
+{
+  "source": {
+    "records": [
+      {
+        "id": 1
+      }
+    ]
+  },
+  "transforms": [
+    {
+      "join": {
+        "columns": [
+          "id"
+        ],
+        "data": [
+          [
+            1
+          ]
+        ]
+      },
+      "using": [
+        "id"
+      ]
+    }
+  ]
+}

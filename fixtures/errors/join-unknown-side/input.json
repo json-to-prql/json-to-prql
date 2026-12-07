@@ -1,0 +1,12 @@
+{
+  "source": "employees",
+  "transforms": [
+    {
+      "join": "departments",
+      "side": "outer",
+      "using": [
+        "id"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "source": "employees",
+  "transforms": [
+    {
+      "group": [
+        "department"
+      ],
+      "aggregate": [
+        {
+          "alias": "total",
+          "type": "count"
+        }
+      ]
+    },
+    {
+      "filter": {
+        "field": "total",
+        "operator": ">",
+        "value": 5
+      }
+    }
+  ]
+}

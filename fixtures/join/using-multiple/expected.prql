@@ -1,0 +1,3 @@
+from employees
+join side:left departments (==department_id && ==tenant_id)
+select {employees.id, departments.title}

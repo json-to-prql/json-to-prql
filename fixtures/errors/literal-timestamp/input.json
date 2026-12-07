@@ -1,0 +1,14 @@
+{
+  "source": "employees",
+  "transforms": [
+    {
+      "filter": {
+        "field": "a",
+        "operator": "==",
+        "value": {
+          "timestamp": "2024-01-01 10:00:00"
+        }
+      }
+    }
+  ]
+}

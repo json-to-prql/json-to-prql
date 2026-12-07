@@ -1,0 +1,8 @@
+{
+  "source": "contractors",
+  "transforms": [
+    {
+      "union": "employees"
+    }
+  ]
+}

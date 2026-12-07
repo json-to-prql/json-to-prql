@@ -1,0 +1,2 @@
+from employees
+filter (this.created_at | in @2024-01-01..@2024-12-31)

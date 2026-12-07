@@ -1,0 +1,20 @@
+{
+  "source": "employees",
+  "transforms": [
+    {
+      "derive": [
+        {
+          "alias": "result",
+          "expr": {
+            "fn": "radians",
+            "args": [
+              {
+                "field": "value"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

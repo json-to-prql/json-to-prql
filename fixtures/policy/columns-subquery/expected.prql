@@ -1,0 +1,6 @@
+from employees
+join d = (
+  from departments
+  select {this.id, this.title}
+  filter this.title != ""
+) (this.department_id == that.id)

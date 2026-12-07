@@ -1,0 +1,2 @@
+from employees
+intersect archived_employees

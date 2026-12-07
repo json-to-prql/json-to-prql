@@ -1,0 +1,3 @@
+from employees
+group {this.department} (take 1)
+take 50

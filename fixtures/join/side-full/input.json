@@ -1,0 +1,16 @@
+{
+  "source": "employees",
+  "transforms": [
+    {
+      "join": "departments",
+      "alias": "d",
+      "side": "full",
+      "on": [
+        {
+          "left": "department_id",
+          "right": "id"
+        }
+      ]
+    }
+  ]
+}

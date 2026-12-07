@@ -1,0 +1,2 @@
+from events
+select {this.`first name`, this.`weird-col`, this.`1st`, this.`ação`}

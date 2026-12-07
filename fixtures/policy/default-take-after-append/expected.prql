@@ -1,0 +1,4 @@
+from employees
+take 1
+append contractors
+take 10

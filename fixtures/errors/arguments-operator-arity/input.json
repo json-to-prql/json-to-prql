@@ -1,0 +1,28 @@
+{
+  "source": "employees",
+  "transforms": [
+    {
+      "derive": [
+        {
+          "alias": "a",
+          "expr": {
+            "op": "+",
+            "args": [
+              1
+            ]
+          }
+        },
+        {
+          "alias": "b",
+          "expr": {
+            "op": "neg",
+            "args": [
+              1,
+              2
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

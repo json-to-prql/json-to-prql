@@ -1,0 +1,45 @@
+{
+  "source": "employees",
+  "transforms": [
+    {
+      "derive": [
+        {
+          "alias": "result",
+          "expr": {
+            "op": "*",
+            "args": [
+              {
+                "op": "+",
+                "args": [
+                  {
+                    "field": "a"
+                  },
+                  {
+                    "field": "b"
+                  }
+                ]
+              },
+              {
+                "op": "-",
+                "args": [
+                  {
+                    "field": "c"
+                  },
+                  {
+                    "op": "/",
+                    "args": [
+                      {
+                        "field": "d"
+                      },
+                      2
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

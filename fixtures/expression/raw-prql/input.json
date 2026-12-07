@@ -1,0 +1,15 @@
+{
+  "source": "employees",
+  "transforms": [
+    {
+      "derive": [
+        {
+          "alias": "result",
+          "expr": {
+            "prql": "s\"version()\""
+          }
+        }
+      ]
+    }
+  ]
+}

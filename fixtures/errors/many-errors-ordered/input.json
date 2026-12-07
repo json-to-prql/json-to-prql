@@ -1,0 +1,52 @@
+{
+  "version": "9",
+  "source": "select",
+  "transforms": [
+    {
+      "take": 0
+    },
+    {
+      "filter": {
+        "field": "a",
+        "operator": "like",
+        "value": 1
+      }
+    },
+    {
+      "select": [
+        "x`"
+      ]
+    },
+    {
+      "derive": [
+        {
+          "alias": "a",
+          "expr": {
+            "fn": "nope"
+          }
+        }
+      ]
+    },
+    {
+      "take": 1
+    },
+    {
+      "take": 1
+    },
+    {
+      "take": 1
+    },
+    {
+      "take": 1
+    },
+    {
+      "take": 1
+    },
+    {
+      "take": 1
+    },
+    {
+      "take": 0
+    }
+  ]
+}

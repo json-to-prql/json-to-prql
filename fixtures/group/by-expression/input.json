@@ -1,0 +1,28 @@
+{
+  "source": "employees",
+  "transforms": [
+    {
+      "group": [
+        {
+          "expr": {
+            "fn": "date_trunc",
+            "args": [
+              {
+                "field": "hired_at"
+              },
+              "year"
+            ]
+          },
+          "alias": "year"
+        },
+        "department"
+      ],
+      "aggregate": [
+        {
+          "alias": "hires",
+          "type": "count"
+        }
+      ]
+    }
+  ]
+}

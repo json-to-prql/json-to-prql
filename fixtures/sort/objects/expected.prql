@@ -1,0 +1,2 @@
+from employees
+sort {this.name, -this.age, this.id}

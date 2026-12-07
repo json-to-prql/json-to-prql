@@ -1,0 +1,3 @@
+from events
+filter this.count > 0
+select {this.time, this.date, this.take, this.from, this.sum}

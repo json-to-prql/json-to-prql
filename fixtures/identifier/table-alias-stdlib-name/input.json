@@ -1,0 +1,13 @@
+{
+  "source": {
+    "table": "events",
+    "alias": "count"
+  },
+  "transforms": [
+    {
+      "select": [
+        "count.id"
+      ]
+    }
+  ]
+}

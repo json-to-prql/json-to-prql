@@ -1,0 +1,4 @@
+from employees
+take 1
+join d = departments (this.department_id == that.id)
+take 10

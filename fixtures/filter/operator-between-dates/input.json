@@ -1,0 +1,19 @@
+{
+  "source": "employees",
+  "transforms": [
+    {
+      "filter": {
+        "field": "created_at",
+        "operator": "between",
+        "value": [
+          {
+            "date": "2024-01-01"
+          },
+          {
+            "date": "2024-12-31"
+          }
+        ]
+      }
+    }
+  ]
+}

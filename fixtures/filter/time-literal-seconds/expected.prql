@@ -1,0 +1,2 @@
+from employees
+filter this.opens_at < @08:30:15.250

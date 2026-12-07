@@ -1,0 +1,16 @@
+{
+  "source": "employees",
+  "transforms": [
+    {
+      "join": "salaries",
+      "using": [
+        "id"
+      ]
+    },
+    {
+      "append": {
+        "source": "secrets"
+      }
+    }
+  ]
+}

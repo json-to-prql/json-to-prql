@@ -1,0 +1,10 @@
+[
+  {
+    "code": "invalid_identifier",
+    "path": "/transforms/0/select/0"
+  },
+  {
+    "code": "invalid_identifier",
+    "path": "/transforms/1/derive/0/alias"
+  }
+]

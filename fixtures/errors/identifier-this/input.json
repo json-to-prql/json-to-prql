@@ -1,0 +1,18 @@
+{
+  "source": "employees",
+  "transforms": [
+    {
+      "select": [
+        "this.name"
+      ]
+    },
+    {
+      "derive": [
+        {
+          "alias": "that",
+          "field": "a"
+        }
+      ]
+    }
+  ]
+}

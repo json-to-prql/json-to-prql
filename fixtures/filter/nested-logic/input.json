@@ -1,0 +1,41 @@
+{
+  "source": "employees",
+  "transforms": [
+    {
+      "filter": {
+        "or": [
+          {
+            "and": [
+              {
+                "field": "a",
+                "operator": "==",
+                "value": 1
+              },
+              {
+                "field": "b",
+                "operator": "==",
+                "value": 2
+              }
+            ]
+          },
+          {
+            "not": {
+              "or": [
+                {
+                  "field": "c",
+                  "operator": "==",
+                  "value": 3
+                },
+                {
+                  "field": "d",
+                  "operator": "==",
+                  "value": 4
+                }
+              ]
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

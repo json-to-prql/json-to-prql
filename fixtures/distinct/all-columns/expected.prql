@@ -1,0 +1,3 @@
+from employees
+select {this.country, this.city}
+group this (take 1)

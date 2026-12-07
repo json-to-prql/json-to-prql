@@ -1,0 +1,14 @@
+{
+  "source": {
+    "records": [
+      {
+        "id": 1,
+        "name": "Ana"
+      },
+      {
+        "id": 2,
+        "name": "Bia"
+      }
+    ]
+  }
+}

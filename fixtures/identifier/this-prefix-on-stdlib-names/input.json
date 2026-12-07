@@ -1,0 +1,21 @@
+{
+  "source": "events",
+  "transforms": [
+    {
+      "filter": {
+        "field": "count",
+        "operator": ">",
+        "value": 0
+      }
+    },
+    {
+      "select": [
+        "time",
+        "date",
+        "take",
+        "from",
+        "sum"
+      ]
+    }
+  ]
+}

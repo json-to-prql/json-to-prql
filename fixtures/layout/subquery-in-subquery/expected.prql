@@ -1,0 +1,9 @@
+from employees
+join d = (
+  from departments
+  join r = (
+    from regions
+    filter this.active == true
+  ) (this.region_id == that.id)
+  select {departments.id, departments.title, region = r.name}
+) (this.department_id == that.id)

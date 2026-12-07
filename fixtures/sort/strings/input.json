@@ -1,0 +1,12 @@
+{
+  "source": "employees",
+  "transforms": [
+    {
+      "sort": [
+        "-created_at",
+        "name",
+        "+id"
+      ]
+    }
+  ]
+}

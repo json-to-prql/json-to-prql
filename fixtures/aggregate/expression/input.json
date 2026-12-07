@@ -1,0 +1,45 @@
+{
+  "source": "employees",
+  "transforms": [
+    {
+      "aggregate": [
+        {
+          "alias": "ratio",
+          "expr": {
+            "op": "/",
+            "args": [
+              {
+                "fn": "sum",
+                "args": [
+                  {
+                    "field": "won"
+                  }
+                ]
+              },
+              {
+                "fn": "count"
+              }
+            ]
+          }
+        },
+        {
+          "alias": "avg_rounded",
+          "expr": {
+            "fn": "round",
+            "args": [
+              {
+                "fn": "average",
+                "args": [
+                  {
+                    "field": "salary"
+                  }
+                ]
+              },
+              2
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

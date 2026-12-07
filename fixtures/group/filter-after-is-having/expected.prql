@@ -1,0 +1,3 @@
+from employees
+group {this.department} (aggregate {total = count this})
+filter this.total > 5

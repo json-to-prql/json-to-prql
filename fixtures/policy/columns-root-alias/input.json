@@ -1,0 +1,14 @@
+{
+  "source": {
+    "table": "employees",
+    "alias": "e"
+  },
+  "transforms": [
+    {
+      "select": [
+        "e.id",
+        "e.name"
+      ]
+    }
+  ]
+}

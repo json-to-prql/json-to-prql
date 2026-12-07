@@ -1,0 +1,14 @@
+[
+  {
+    "code": "invalid_document",
+    "path": "/transforms/0/window/rows/preceding"
+  },
+  {
+    "code": "invalid_document",
+    "path": "/transforms/1/window/rolling"
+  },
+  {
+    "code": "invalid_document",
+    "path": "/transforms/2/window/rows"
+  }
+]

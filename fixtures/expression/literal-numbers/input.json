@@ -1,0 +1,41 @@
+{
+  "source": "employees",
+  "transforms": [
+    {
+      "derive": [
+        {
+          "alias": "a",
+          "expr": 0
+        },
+        {
+          "alias": "b",
+          "expr": 1.5
+        },
+        {
+          "alias": "c",
+          "expr": 0.1
+        },
+        {
+          "alias": "d",
+          "expr": 1e-7
+        },
+        {
+          "alias": "e",
+          "expr": 9007199254740991
+        },
+        {
+          "alias": "g",
+          "expr": 1
+        },
+        {
+          "alias": "h",
+          "expr": 123456789.125
+        },
+        {
+          "alias": "i",
+          "expr": 2.5e-10
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "source": "events",
+  "transforms": [
+    {
+      "select": [
+        "first name",
+        "weird-col",
+        "1st",
+        "ação"
+      ]
+    }
+  ]
+}

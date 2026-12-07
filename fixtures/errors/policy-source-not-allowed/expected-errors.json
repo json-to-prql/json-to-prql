@@ -1,0 +1,10 @@
+[
+  {
+    "code": "source_not_allowed",
+    "path": "/transforms/0/join"
+  },
+  {
+    "code": "source_not_allowed",
+    "path": "/transforms/1/append/source"
+  }
+]

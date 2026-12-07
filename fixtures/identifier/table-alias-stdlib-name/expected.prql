@@ -1,0 +1,2 @@
+from count = events
+select {count.id}

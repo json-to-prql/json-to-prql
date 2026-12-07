@@ -1,0 +1,19 @@
+{
+  "source": "employees",
+  "transforms": [
+    {
+      "group": [
+        "a"
+      ],
+      "transforms": [
+        {
+          "filter": {
+            "field": "b",
+            "operator": "==",
+            "value": 1
+          }
+        }
+      ]
+    }
+  ]
+}

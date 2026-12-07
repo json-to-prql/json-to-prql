@@ -1,0 +1,10 @@
+[
+  {
+    "code": "invalid_identifier",
+    "path": "/source"
+  },
+  {
+    "code": "invalid_identifier",
+    "path": "/transforms/0/join"
+  }
+]

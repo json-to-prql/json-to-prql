@@ -1,0 +1,26 @@
+{
+  "source": "employees",
+  "transforms": [
+    {
+      "group": [
+        "department"
+      ],
+      "transforms": [
+        {
+          "sort": [
+            "hired_at"
+          ]
+        },
+        {
+          "select": [
+            "name",
+            "hired_at"
+          ]
+        },
+        {
+          "take": 3
+        }
+      ]
+    }
+  ]
+}

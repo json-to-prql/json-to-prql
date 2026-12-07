@@ -1,0 +1,3 @@
+from employees
+join departments (this.department_id == that.id)
+select {employees.name, departments.title}

@@ -1,0 +1,2 @@
+from metrics
+aggregate {result = concat_array this.value}

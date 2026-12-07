@@ -1,0 +1,22 @@
+{
+  "source": "employees",
+  "transforms": [
+    {
+      "join": {
+        "records": [
+          {
+            "code": "BR",
+            "label": "Brazil"
+          }
+        ]
+      },
+      "alias": "c",
+      "on": [
+        {
+          "left": "country",
+          "right": "code"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "source": {
+    "table": "monthly-report",
+    "schema": "public"
+  },
+  "transforms": [
+    {
+      "select": [
+        "first name",
+        "total"
+      ]
+    }
+  ]
+}

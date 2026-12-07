@@ -1,0 +1,19 @@
+{
+  "let": [
+    {
+      "name": "high_earners",
+      "source": "employees"
+    }
+  ],
+  "source": {
+    "ref": "high_earners",
+    "alias": "h"
+  },
+  "transforms": [
+    {
+      "select": [
+        "h.id"
+      ]
+    }
+  ]
+}

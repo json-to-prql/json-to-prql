@@ -1,0 +1,17 @@
+{
+  "source": "events",
+  "transforms": [
+    {
+      "derive": [
+        {
+          "alias": "case",
+          "field": "kind"
+        },
+        {
+          "alias": "full name",
+          "field": "name"
+        }
+      ]
+    }
+  ]
+}

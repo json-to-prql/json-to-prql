@@ -1,0 +1,5 @@
+from employees
+group {this.department} (
+  sort {-this.salary}
+  derive {result = lead 1 this.salary}
+)

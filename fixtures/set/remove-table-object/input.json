@@ -1,0 +1,11 @@
+{
+  "source": "employees",
+  "transforms": [
+    {
+      "remove": {
+        "table": "blocked",
+        "schema": "public"
+      }
+    }
+  ]
+}

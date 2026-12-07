@@ -1,0 +1,6 @@
+from employees
+filter this.tenant_id == 42
+join d = (
+  from departments
+  filter this.tenant_id == 42
+) (this.department_id == that.id)

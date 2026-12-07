@@ -1,0 +1,4 @@
+from e = employees
+join d = departments (this.department_id == that.id)
+filter e.salary > 1000
+select {e.name, department = d.name}

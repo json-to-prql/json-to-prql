@@ -1,0 +1,9 @@
+{
+  "let": [
+    {
+      "name": "staff",
+      "source": "employees"
+    }
+  ],
+  "source": "staff"
+}

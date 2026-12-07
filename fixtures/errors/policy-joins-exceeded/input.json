@@ -1,0 +1,27 @@
+{
+  "source": "employees",
+  "transforms": [
+    {
+      "join": "a",
+      "using": [
+        "id"
+      ]
+    },
+    {
+      "join": {
+        "source": "b",
+        "transforms": [
+          {
+            "join": "c",
+            "using": [
+              "id"
+            ]
+          }
+        ]
+      },
+      "using": [
+        "id"
+      ]
+    }
+  ]
+}

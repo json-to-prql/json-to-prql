@@ -1,0 +1,16 @@
+prql target:sql.duckdb
+
+# Average salary by department
+# Used by the HR dashboard
+
+let a = (
+  from employees
+)
+
+let b = (
+  from a
+  take 5
+)
+
+from b
+take 1

@@ -1,0 +1,18 @@
+{
+  "source": "employees",
+  "transforms": [
+    {
+      "take": 1
+    },
+    {
+      "join": "departments",
+      "alias": "d",
+      "on": [
+        {
+          "left": "department_id",
+          "right": "id"
+        }
+      ]
+    }
+  ]
+}

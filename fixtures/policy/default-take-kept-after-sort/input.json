@@ -1,0 +1,18 @@
+{
+  "source": "employees",
+  "transforms": [
+    {
+      "take": 50
+    },
+    {
+      "sort": [
+        "name"
+      ]
+    },
+    {
+      "select": [
+        "name"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,5 @@
+from employees
+group {this.department} (
+  sort {-this.salary}
+  derive {result = row_number this}
+)

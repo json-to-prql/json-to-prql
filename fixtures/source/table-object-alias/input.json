@@ -1,0 +1,15 @@
+{
+  "source": {
+    "table": "employees",
+    "schema": "public",
+    "alias": "e"
+  },
+  "transforms": [
+    {
+      "select": [
+        "e.id",
+        "e.name"
+      ]
+    }
+  ]
+}

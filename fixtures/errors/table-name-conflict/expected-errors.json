@@ -1,0 +1,14 @@
+[
+  {
+    "code": "table_name_conflict",
+    "path": "/source"
+  },
+  {
+    "code": "table_name_conflict",
+    "path": "/transforms/0/join"
+  },
+  {
+    "code": "table_name_conflict",
+    "path": "/transforms/1/append"
+  }
+]

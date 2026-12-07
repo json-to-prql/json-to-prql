@@ -1,0 +1,14 @@
+{
+  "source": "employees",
+  "transforms": [
+    {
+      "derive": [
+        {
+          "alias": "company_total",
+          "type": "sum",
+          "field": "salary"
+        }
+      ]
+    }
+  ]
+}

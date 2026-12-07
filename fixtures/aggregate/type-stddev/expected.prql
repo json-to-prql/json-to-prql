@@ -1,0 +1,2 @@
+from metrics
+aggregate {result = stddev this.value}

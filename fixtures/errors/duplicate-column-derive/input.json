@@ -1,0 +1,17 @@
+{
+  "source": "employees",
+  "transforms": [
+    {
+      "derive": [
+        {
+          "alias": "a",
+          "field": "x"
+        },
+        {
+          "alias": "a",
+          "field": "y"
+        }
+      ]
+    }
+  ]
+}

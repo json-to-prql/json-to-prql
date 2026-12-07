@@ -1,0 +1,6 @@
+{
+  "source": {
+    "table": "orders",
+    "database": "dw"
+  }
+}

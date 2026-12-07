@@ -1,0 +1,16 @@
+{
+  "source": "employees",
+  "transforms": [
+    {
+      "filter": {
+        "not": {
+          "not": {
+            "field": "active",
+            "operator": "==",
+            "value": true
+          }
+        }
+      }
+    }
+  ]
+}

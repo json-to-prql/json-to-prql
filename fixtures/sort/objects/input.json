@@ -1,0 +1,20 @@
+{
+  "source": "employees",
+  "transforms": [
+    {
+      "sort": [
+        {
+          "field": "name",
+          "direction": "asc"
+        },
+        {
+          "field": "age",
+          "direction": "desc"
+        },
+        {
+          "field": "id"
+        }
+      ]
+    }
+  ]
+}

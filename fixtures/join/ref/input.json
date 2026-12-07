@@ -1,0 +1,32 @@
+{
+  "let": [
+    {
+      "name": "active_departments",
+      "source": "departments",
+      "transforms": [
+        {
+          "filter": {
+            "field": "active",
+            "operator": "==",
+            "value": true
+          }
+        }
+      ]
+    }
+  ],
+  "source": "employees",
+  "transforms": [
+    {
+      "join": {
+        "ref": "active_departments"
+      },
+      "alias": "d",
+      "on": [
+        {
+          "left": "department_id",
+          "right": "id"
+        }
+      ]
+    }
+  ]
+}

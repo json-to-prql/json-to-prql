@@ -1,0 +1,12 @@
+{
+  "source": "employees",
+  "transforms": [
+    {
+      "filter": {
+        "field": "name",
+        "operator": "istarts_with",
+        "value": "ana"
+      }
+    }
+  ]
+}

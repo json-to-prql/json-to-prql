@@ -1,0 +1,39 @@
+{
+  "source": {
+    "table": "orders",
+    "alias": "o"
+  },
+  "transforms": [
+    {
+      "join": "customers",
+      "alias": "c",
+      "on": [
+        {
+          "left": "customer_id",
+          "right": "id"
+        }
+      ]
+    },
+    {
+      "join": "products",
+      "alias": "p",
+      "side": "left",
+      "on": [
+        {
+          "left": "o.product_id",
+          "right": "id"
+        }
+      ]
+    },
+    {
+      "select": [
+        "o.id",
+        "c.name",
+        {
+          "field": "p.name",
+          "alias": "product"
+        }
+      ]
+    }
+  ]
+}

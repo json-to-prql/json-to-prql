@@ -1,0 +1,20 @@
+{
+  "source": "employees",
+  "transforms": [
+    {
+      "aggregate": [
+        {
+          "alias": "result",
+          "expr": {
+            "fn": "any",
+            "args": [
+              {
+                "field": "value"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

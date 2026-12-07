@@ -1,0 +1,6 @@
+let high_earners = (
+  from employees
+  filter this.salary > 10000
+)
+
+from high_earners

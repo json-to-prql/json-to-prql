@@ -1,0 +1,10 @@
+[
+  {
+    "code": "duplicate_name",
+    "path": "/transforms/0/alias"
+  },
+  {
+    "code": "duplicate_name",
+    "path": "/transforms/2/alias"
+  }
+]

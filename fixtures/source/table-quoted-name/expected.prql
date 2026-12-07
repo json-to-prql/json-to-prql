@@ -1,0 +1,2 @@
+from public.`monthly-report`
+select {this.`first name`, this.total}

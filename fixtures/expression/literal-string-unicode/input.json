@@ -1,0 +1,13 @@
+{
+  "source": "employees",
+  "transforms": [
+    {
+      "derive": [
+        {
+          "alias": "result",
+          "expr": "ação 日本 😀 {braces}"
+        }
+      ]
+    }
+  ]
+}

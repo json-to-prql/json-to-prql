@@ -1,0 +1,33 @@
+{
+  "source": "employees",
+  "transforms": [
+    {
+      "derive": [
+        {
+          "alias": "level",
+          "expr": {
+            "case": [
+              {
+                "when": {
+                  "field": "salary",
+                  "operator": ">=",
+                  "value": 10000
+                },
+                "then": "alta"
+              },
+              {
+                "when": {
+                  "field": "salary",
+                  "operator": ">=",
+                  "value": 5000
+                },
+                "then": "media"
+              }
+            ],
+            "else": "baixa"
+          }
+        }
+      ]
+    }
+  ]
+}

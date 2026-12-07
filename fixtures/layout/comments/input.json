@@ -1,0 +1,10 @@
+{
+  "name": "Average salary by department",
+  "description": "Used by the HR dashboard",
+  "source": "employees",
+  "transforms": [
+    {
+      "take": 1
+    }
+  ]
+}

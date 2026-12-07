@@ -1,0 +1,2 @@
+from employees
+sort {-(this.salary + this.bonus), (this.name | text.lower)}

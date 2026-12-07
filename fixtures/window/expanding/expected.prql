@@ -1,0 +1,3 @@
+from prices
+sort {this.day}
+window expanding:true (derive {total = sum this.price})

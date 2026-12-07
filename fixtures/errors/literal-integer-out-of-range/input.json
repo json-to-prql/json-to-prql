@@ -1,0 +1,12 @@
+{
+  "source": "employees",
+  "transforms": [
+    {
+      "filter": {
+        "field": "id",
+        "operator": "==",
+        "value": 9007199254740992
+      }
+    }
+  ]
+}

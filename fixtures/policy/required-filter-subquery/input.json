@@ -1,0 +1,29 @@
+{
+  "source": "contractors",
+  "transforms": [
+    {
+      "join": {
+        "source": {
+          "table": "employees",
+          "alias": "boss"
+        },
+        "transforms": [
+          {
+            "filter": {
+              "field": "level",
+              "operator": ">",
+              "value": 3
+            }
+          }
+        ]
+      },
+      "alias": "m",
+      "on": [
+        {
+          "left": "manager_id",
+          "right": "id"
+        }
+      ]
+    }
+  ]
+}

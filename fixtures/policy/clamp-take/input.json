@@ -1,0 +1,9 @@
+{
+  "source": "employees",
+  "transforms": [
+    {
+      "take": 5000,
+      "offset": 10
+    }
+  ]
+}

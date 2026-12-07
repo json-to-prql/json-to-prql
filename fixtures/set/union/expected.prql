@@ -1,0 +1,3 @@
+from employees
+append archived_employees
+group this (take 1)

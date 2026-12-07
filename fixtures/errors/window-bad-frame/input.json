@@ -1,0 +1,46 @@
+{
+  "source": "employees",
+  "transforms": [
+    {
+      "window": {
+        "rows": {
+          "preceding": -1,
+          "following": 0
+        }
+      },
+      "transforms": [
+        {
+          "sort": [
+            "a"
+          ]
+        }
+      ]
+    },
+    {
+      "window": {
+        "rolling": 0
+      },
+      "transforms": [
+        {
+          "sort": [
+            "a"
+          ]
+        }
+      ]
+    },
+    {
+      "window": {
+        "rows": {
+          "preceding": 1
+        }
+      },
+      "transforms": [
+        {
+          "sort": [
+            "a"
+          ]
+        }
+      ]
+    }
+  ]
+}

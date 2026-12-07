@@ -1,0 +1,7 @@
+let staff = (
+  from employees
+  select {this.id, this.name, this.department_id}
+)
+
+from staff
+select {this.name}

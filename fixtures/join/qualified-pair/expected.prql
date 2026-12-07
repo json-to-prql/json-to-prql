@@ -1,0 +1,2 @@
+from e = employees
+join d = departments (e.department_id == d.id)

@@ -1,0 +1,17 @@
+{
+  "source": "employees",
+  "transforms": [
+    {
+      "group": [
+        "a"
+      ],
+      "aggregate": [
+        {
+          "alias": "n",
+          "type": "count"
+        }
+      ],
+      "take": 1
+    }
+  ]
+}

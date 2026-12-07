@@ -1,0 +1,9 @@
+{
+  "source": "employees",
+  "transforms": [
+    {
+      "append": "archived_employees",
+      "by": "position"
+    }
+  ]
+}

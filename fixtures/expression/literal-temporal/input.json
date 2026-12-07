@@ -1,0 +1,27 @@
+{
+  "source": "employees",
+  "transforms": [
+    {
+      "derive": [
+        {
+          "alias": "d",
+          "expr": {
+            "date": "2024-02-29"
+          }
+        },
+        {
+          "alias": "t",
+          "expr": {
+            "time": "23:59:59"
+          }
+        },
+        {
+          "alias": "ts",
+          "expr": {
+            "timestamp": "2024-12-31T23:59:59Z"
+          }
+        }
+      ]
+    }
+  ]
+}

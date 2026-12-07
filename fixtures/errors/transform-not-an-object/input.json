@@ -1,0 +1,6 @@
+{
+  "source": "employees",
+  "transforms": [
+    "take 1"
+  ]
+}

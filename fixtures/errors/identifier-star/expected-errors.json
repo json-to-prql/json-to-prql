@@ -1,0 +1,14 @@
+[
+  {
+    "code": "invalid_identifier",
+    "path": "/source/table"
+  },
+  {
+    "code": "invalid_identifier",
+    "path": "/transforms/0/select/0"
+  },
+  {
+    "code": "invalid_identifier",
+    "path": "/transforms/0/select/1"
+  }
+]

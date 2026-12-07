@@ -1,0 +1,15 @@
+{
+  "source": "employees",
+  "transforms": [
+    {
+      "filter": {
+        "field": "country",
+        "operator": "in",
+        "value": [
+          "BR",
+          "PT"
+        ]
+      }
+    }
+  ]
+}

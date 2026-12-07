@@ -1,0 +1,16 @@
+{
+  "source": "employees",
+  "transforms": [
+    {
+      "filter": {
+        "not": {
+          "not": {
+            "expr": {
+              "field": "active"
+            }
+          }
+        }
+      }
+    }
+  ]
+}

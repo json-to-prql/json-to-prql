@@ -1,0 +1,10 @@
+[
+  {
+    "code": "take_exceeds_limit",
+    "path": "/transforms/0/take"
+  },
+  {
+    "code": "take_exceeds_limit",
+    "path": "/transforms/1/transforms/0/take"
+  }
+]

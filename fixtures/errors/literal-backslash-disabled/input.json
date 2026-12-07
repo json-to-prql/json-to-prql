@@ -1,0 +1,44 @@
+{
+  "source": "employees",
+  "transforms": [
+    {
+      "filter": {
+        "field": "name",
+        "operator": "==",
+        "value": "a\\b"
+      }
+    },
+    {
+      "filter": {
+        "field": "name",
+        "operator": "contains",
+        "value": "\\"
+      }
+    },
+    {
+      "filter": {
+        "field": "name",
+        "operator": "in",
+        "value": [
+          "ok",
+          "c:\\x"
+        ]
+      }
+    },
+    {
+      "derive": [
+        {
+          "alias": "label",
+          "expr": {
+            "concat": [
+              "\\",
+              {
+                "field": "name"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

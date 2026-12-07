@@ -1,0 +1,18 @@
+[
+  {
+    "code": "invalid_document",
+    "path": "/source/records/1"
+  },
+  {
+    "code": "invalid_document",
+    "path": "/source/records/2"
+  },
+  {
+    "code": "duplicate_column_name",
+    "path": "/transforms/0/join/columns/1"
+  },
+  {
+    "code": "invalid_document",
+    "path": "/transforms/0/join/data/0"
+  }
+]

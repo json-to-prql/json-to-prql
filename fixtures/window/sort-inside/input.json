@@ -1,0 +1,26 @@
+{
+  "source": "prices",
+  "transforms": [
+    {
+      "window": {
+        "rolling": 7
+      },
+      "transforms": [
+        {
+          "sort": [
+            "day"
+          ]
+        },
+        {
+          "derive": [
+            {
+              "alias": "avg_7d",
+              "type": "average",
+              "field": "price"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

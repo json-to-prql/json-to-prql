@@ -1,0 +1,6 @@
+from employees
+select {this.id, this.name, this.department_id}
+append (
+  from employees
+  select {this.id, this.name, this.department_id}
+)

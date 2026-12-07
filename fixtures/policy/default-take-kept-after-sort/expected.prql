@@ -1,0 +1,4 @@
+from employees
+take 50
+sort {this.name}
+select {this.name}

@@ -1,0 +1,24 @@
+{
+  "source": "employees",
+  "transforms": [
+    {
+      "derive": [
+        {
+          "alias": "result",
+          "expr": {
+            "op": "coalesce",
+            "args": [
+              {
+                "field": "nickname"
+              },
+              {
+                "field": "name"
+              },
+              "unknown"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

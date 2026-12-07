@@ -1,0 +1,2 @@
+from events
+derive {`case` = this.kind, `full name` = this.name}

@@ -1,0 +1,25 @@
+{
+  "source": "employees",
+  "transforms": [
+    {
+      "select": [
+        "id",
+        "name"
+      ]
+    },
+    {
+      "append": {
+        "source": "archived_employees",
+        "transforms": [
+          {
+            "select": [
+              "name",
+              "left_at"
+            ]
+          }
+        ]
+      },
+      "by": "name"
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+from employees
+select {this.id, this.name, this.department_id}
+join departments = (
+  from departments
+  select {this.id, this.title}
+) (this.department_id == that.id)
+select {employees.name, departments.title}

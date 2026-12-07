@@ -1,0 +1,2 @@
+from employees
+derive {result = this.a && this.b && this.c}

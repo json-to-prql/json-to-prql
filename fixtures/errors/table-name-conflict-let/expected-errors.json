@@ -1,0 +1,10 @@
+[
+  {
+    "code": "table_name_conflict",
+    "path": "/let/0/name"
+  },
+  {
+    "code": "table_name_conflict",
+    "path": "/let/1/name"
+  }
+]

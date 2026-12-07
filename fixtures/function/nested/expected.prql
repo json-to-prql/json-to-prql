@@ -1,0 +1,2 @@
+from employees
+derive {result = (((this.name | text.replace "_" " ") | text.trim) | text.upper)}

@@ -1,0 +1,4 @@
+from o = orders
+join c = customers (this.customer_id == that.id)
+join side:left p = products (o.product_id == that.id)
+select {o.id, c.name, product = p.name}

@@ -1,0 +1,13 @@
+{
+  "let": [
+    {
+      "name": "a",
+      "source": {
+        "ref": "a"
+      }
+    }
+  ],
+  "source": {
+    "ref": "a"
+  }
+}

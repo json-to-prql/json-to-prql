@@ -1,0 +1,2 @@
+from employees
+group {this.a} (take 1)

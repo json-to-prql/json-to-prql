@@ -1,0 +1,24 @@
+{
+  "source": "employees",
+  "transforms": [
+    {
+      "derive": [
+        {
+          "alias": "result",
+          "expr": {
+            "fn": "date_diff",
+            "args": [
+              "day",
+              {
+                "field": "created_at"
+              },
+              {
+                "field": "closed_at"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

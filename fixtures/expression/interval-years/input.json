@@ -1,0 +1,26 @@
+{
+  "source": "employees",
+  "transforms": [
+    {
+      "derive": [
+        {
+          "alias": "result",
+          "expr": {
+            "op": "+",
+            "args": [
+              {
+                "field": "created_at"
+              },
+              {
+                "interval": {
+                  "value": 3,
+                  "unit": "years"
+                }
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "source": "employees",
+  "transforms": [
+    {
+      "filter": {
+        "field": "a",
+        "operator": "==",
+        "value": 1
+      },
+      "take": 1
+    }
+  ]
+}

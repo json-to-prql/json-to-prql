@@ -1,0 +1,26 @@
+{
+  "source": "employees",
+  "transforms": [
+    {
+      "join": {
+        "source": "departments",
+        "transforms": [
+          {
+            "filter": {
+              "field": "active",
+              "operator": "==",
+              "value": true
+            }
+          }
+        ]
+      },
+      "alias": "d",
+      "on": [
+        {
+          "left": "department_id",
+          "right": "id"
+        }
+      ]
+    }
+  ]
+}

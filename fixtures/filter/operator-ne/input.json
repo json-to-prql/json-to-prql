@@ -1,0 +1,12 @@
+{
+  "source": "employees",
+  "transforms": [
+    {
+      "filter": {
+        "field": "age",
+        "operator": "!=",
+        "value": 30
+      }
+    }
+  ]
+}

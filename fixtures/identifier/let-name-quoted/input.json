@@ -1,0 +1,20 @@
+{
+  "let": [
+    {
+      "name": "big orders",
+      "source": "orders",
+      "transforms": [
+        {
+          "filter": {
+            "field": "total",
+            "operator": ">",
+            "value": 100
+          }
+        }
+      ]
+    }
+  ],
+  "source": {
+    "ref": "big orders"
+  }
+}

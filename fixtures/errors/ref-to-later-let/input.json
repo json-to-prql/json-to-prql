@@ -1,0 +1,17 @@
+{
+  "let": [
+    {
+      "name": "a",
+      "source": {
+        "ref": "b"
+      }
+    },
+    {
+      "name": "b",
+      "source": "employees"
+    }
+  ],
+  "source": {
+    "ref": "a"
+  }
+}

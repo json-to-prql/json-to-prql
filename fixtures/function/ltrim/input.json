@@ -1,0 +1,20 @@
+{
+  "source": "employees",
+  "transforms": [
+    {
+      "derive": [
+        {
+          "alias": "result",
+          "expr": {
+            "fn": "ltrim",
+            "args": [
+              {
+                "field": "value"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

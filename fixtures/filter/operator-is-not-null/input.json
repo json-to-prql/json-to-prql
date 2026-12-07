@@ -1,0 +1,11 @@
+{
+  "source": "employees",
+  "transforms": [
+    {
+      "filter": {
+        "field": "deleted_at",
+        "operator": "is_not_null"
+      }
+    }
+  ]
+}

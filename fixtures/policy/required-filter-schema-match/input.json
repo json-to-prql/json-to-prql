@@ -1,0 +1,15 @@
+{
+  "source": "hr.employees",
+  "transforms": [
+    {
+      "join": "employees",
+      "alias": "other",
+      "on": [
+        {
+          "left": "id",
+          "right": "id"
+        }
+      ]
+    }
+  ]
+}

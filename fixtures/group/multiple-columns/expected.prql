@@ -1,0 +1,2 @@
+from employees
+group {this.department, this.country} (aggregate {total = count this})

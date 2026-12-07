@@ -1,0 +1,21 @@
+{
+  "policy": {
+    "required_filters": [
+      {
+        "table": "employees",
+        "filter": {
+          "field": "tenant_id",
+          "operator": "==",
+          "value": 42
+        }
+      },
+      {
+        "table": "employees",
+        "filter": {
+          "field": "deleted_at",
+          "operator": "is_null"
+        }
+      }
+    ]
+  }
+}

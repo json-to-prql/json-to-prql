@@ -1,0 +1,17 @@
+{
+  "source": "employees",
+  "transforms": [
+    {
+      "group": [
+        "department",
+        "country"
+      ],
+      "aggregate": [
+        {
+          "alias": "total",
+          "type": "count"
+        }
+      ]
+    }
+  ]
+}

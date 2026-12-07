@@ -1,0 +1,14 @@
+{
+  "source": "employees",
+  "transforms": [
+    {
+      "filter": {
+        "field": "seen_at",
+        "operator": ">",
+        "value": {
+          "timestamp": "2024-01-01T14:30:00Z"
+        }
+      }
+    }
+  ]
+}

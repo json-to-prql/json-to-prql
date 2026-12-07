@@ -1,0 +1,14 @@
+{
+  "source": "employees",
+  "transforms": [
+    {
+      "filter": {
+        "field": "updated_at",
+        "operator": ">",
+        "value": {
+          "field": "created_at"
+        }
+      }
+    }
+  ]
+}

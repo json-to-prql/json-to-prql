@@ -1,0 +1,8 @@
+{
+  "policy": {
+    "allowed_functions": [
+      "lower",
+      "upper"
+    ]
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "dialects": [
+    "sql.duckdb",
+    "sql.mysql",
+    "sql.bigquery"
+  ]
+}

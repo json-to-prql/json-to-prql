@@ -1,0 +1,7 @@
+{
+  "policy": {
+    "allowed_sources": [
+      "employees"
+    ]
+  }
+}

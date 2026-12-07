@@ -1,0 +1,6 @@
+[
+  {
+    "code": "depth_exceeded",
+    "path": "/transforms/0/filter/and/1/value"
+  }
+]

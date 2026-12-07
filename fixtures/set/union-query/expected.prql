@@ -1,0 +1,7 @@
+from employees
+select {this.email}
+append (
+  from leads
+  select {this.email}
+)
+group this (take 1)

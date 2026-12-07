@@ -1,0 +1,3 @@
+from events
+group {this.kind} (aggregate {count = count this, sum = sum this.value})
+filter this.count > 1

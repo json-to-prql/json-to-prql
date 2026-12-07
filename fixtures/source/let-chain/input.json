@@ -1,0 +1,40 @@
+{
+  "let": [
+    {
+      "name": "active",
+      "source": "employees",
+      "transforms": [
+        {
+          "filter": {
+            "field": "active",
+            "operator": "==",
+            "value": true
+          }
+        }
+      ]
+    },
+    {
+      "name": "seniors",
+      "source": {
+        "ref": "active"
+      },
+      "transforms": [
+        {
+          "filter": {
+            "field": "age",
+            "operator": ">=",
+            "value": 50
+          }
+        }
+      ]
+    }
+  ],
+  "source": {
+    "ref": "seniors"
+  },
+  "transforms": [
+    {
+      "take": 10
+    }
+  ]
+}

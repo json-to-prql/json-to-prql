@@ -1,0 +1,6 @@
+let `big orders` = (
+  from orders
+  filter this.total > 100
+)
+
+from `big orders`

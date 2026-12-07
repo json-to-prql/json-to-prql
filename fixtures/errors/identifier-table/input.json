@@ -1,0 +1,11 @@
+{
+  "source": "a.b.c.d",
+  "transforms": [
+    {
+      "join": "bad`name",
+      "using": [
+        "id"
+      ]
+    }
+  ]
+}

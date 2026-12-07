@@ -1,0 +1,17 @@
+{
+  "source": "employees",
+  "transforms": [
+    {
+      "derive": [
+        {
+          "alias": "minus_one",
+          "expr": -1
+        },
+        {
+          "alias": "zero",
+          "expr": 0
+        }
+      ]
+    }
+  ]
+}

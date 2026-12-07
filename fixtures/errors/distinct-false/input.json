@@ -1,0 +1,8 @@
+{
+  "source": "employees",
+  "transforms": [
+    {
+      "distinct": false
+    }
+  ]
+}

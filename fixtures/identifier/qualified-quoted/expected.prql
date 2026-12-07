@@ -1,0 +1,2 @@
+from e = events
+select {e.`first name`, e.`type`}

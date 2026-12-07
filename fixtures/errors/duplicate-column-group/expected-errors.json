@@ -1,0 +1,10 @@
+[
+  {
+    "code": "duplicate_column_name",
+    "path": "/transforms/0/aggregate/1"
+  },
+  {
+    "code": "duplicate_column_name",
+    "path": "/transforms/0/group/1"
+  }
+]

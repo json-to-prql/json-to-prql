@@ -1,0 +1,16 @@
+{
+  "source": "employees",
+  "transforms": [
+    {
+      "filter": {
+        "field": "id",
+        "operator": "in",
+        "value": [
+          1,
+          2,
+          3
+        ]
+      }
+    }
+  ]
+}

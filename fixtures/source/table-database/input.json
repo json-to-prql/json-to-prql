@@ -1,0 +1,7 @@
+{
+  "source": {
+    "table": "orders",
+    "schema": "sales",
+    "database": "dw"
+  }
+}

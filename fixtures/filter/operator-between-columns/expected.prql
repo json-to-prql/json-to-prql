@@ -1,0 +1,2 @@
+from employees
+filter (this.price | in this.min_price..this.max_price)
