@@ -1,6 +1,6 @@
 {
   "name": "@json-to-prql/core",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Turn a JSON query document into PRQL. Reference implementation of the json-to-prql spec.",
   "license": "MIT",
   "repository": {
