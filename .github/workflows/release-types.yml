@@ -1,0 +1,51 @@
+name: Release Types
+
+# Publishes packages/types to npm when a tag "types/v<version>" is pushed.
+# Run it by hand (workflow_dispatch) for a dry run that publishes nothing.
+on:
+  push:
+    tags: ["types/v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write # npm trusted publishing (OIDC) and provenance
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          fetch-depth: 0
+      - uses: pnpm/action-setup@fc06bc1257f339d1d5d8b3a19a8cae5388b55320 # v5
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: 24
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Check that the tag matches the package version
+        if: github.event_name == 'push'
+        run: |
+          version="$(node -p "require('./packages/types/package.json').version")"
+          if [ "$GITHUB_REF_NAME" != "types/v$version" ]; then
+            echo "::error::Tag $GITHUB_REF_NAME does not match packages/types version $version"
+            exit 1
+          fi
+      - name: Check that the tag is on main
+        if: github.event_name == 'push'
+        run: git merge-base --is-ancestor "$GITHUB_SHA" origin/main
+      - run: pnpm check
+      - run: pnpm --filter ./packages/types run typecheck
+      - run: pnpm --filter ./packages/types run test
+      - run: pnpm --filter ./packages/types run build
+      - run: node tools/check-package.mjs packages/types
+      - run: npm install --global npm@latest
+      - name: Dry run
+        if: github.event_name == 'workflow_dispatch'
+        working-directory: packages/types
+        run: npm publish --dry-run
+      - name: Publish
+        if: github.event_name == 'push'
+        working-directory: packages/types
+        run: npm publish
