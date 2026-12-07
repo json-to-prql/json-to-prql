@@ -1,0 +1,39 @@
+{
+  "source": "employees",
+  "transforms": [
+    {
+      "join": "departments",
+      "side": null,
+      "using": [
+        "id"
+      ]
+    },
+    {
+      "sort": [
+        {
+          "field": "name",
+          "direction": null
+        }
+      ]
+    },
+    {
+      "derive": [
+        {
+          "alias": "today",
+          "expr": {
+            "fn": "now",
+            "args": null
+          }
+        }
+      ]
+    },
+    {
+      "append": "archived_employees",
+      "by": null
+    },
+    {
+      "take": 10,
+      "offset": null
+    }
+  ]
+}

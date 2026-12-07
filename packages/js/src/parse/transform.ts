@@ -152,7 +152,7 @@ const sortAt: Parser = (context, value, path) => {
       context.report.add("invalid_document", at, 'Expected exactly one of "field" and "expr"');
       return undefined;
     }
-    const direction = item.direction ?? "asc";
+    const direction = item.direction === undefined ? "asc" : item.direction;
     if (direction !== "asc" && direction !== "desc") {
       context.report.add("invalid_document", [...at, "direction"], 'Expected "asc" or "desc"');
       return undefined;
@@ -171,7 +171,7 @@ const sortAt: Parser = (context, value, path) => {
 
 const takeAt: Parser = (context, value, path) => {
   shape(context, value, path, ["take", "offset"]);
-  const offset = value.offset ?? 0;
+  const offset = value.offset === undefined ? 0 : value.offset;
   let valid = true;
   if (!number.is.integer(value.take) || value.take < 1) {
     context.report.add("invalid_document", [...path, "take"], "Expected an integer of at least 1");
@@ -286,7 +286,7 @@ const joinAt: Parser = (context, value, path, scope) => {
   context.joins.count += 1;
   shape(context, value, path, ["join", "alias", "side", "using", "on"]);
   const relation = relationAt(context, value.join, [...path, "join"]);
-  const side = value.side ?? "inner";
+  const side = value.side === undefined ? "inner" : value.side;
   let valid = true;
   if (typeof side !== "string" || !(joinSides as readonly string[]).includes(side)) {
     context.report.add(
@@ -389,7 +389,7 @@ const windowAt: Parser = (context, value, path, scope) => {
 const appendAt: Parser = (context, value, path) => {
   shape(context, value, path, ["append", "by"]);
   const relation = relationAt(context, value.append, [...path, "append"]);
-  const by = value.by ?? "position";
+  const by = value.by === undefined ? "position" : value.by;
   if (by !== "position" && by !== "name") {
     context.report.add("invalid_document", [...path, "by"], 'Expected "position" or "name"');
     return undefined;

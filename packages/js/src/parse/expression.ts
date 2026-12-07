@@ -202,7 +202,7 @@ function functionAt(context: Context, value: Record_, path: Path): Expr | undefi
     return undefined;
   }
   if (!permitted(context, definition.name, [...path, "fn"])) return undefined;
-  const raw = value.args ?? [];
+  const raw = value.args === undefined ? [] : value.args;
   if (!Array.isArray(raw)) {
     context.report.add("invalid_document", [...path, "args"], "Expected an array");
     return undefined;

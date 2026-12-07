@@ -41,7 +41,9 @@ Validation reports **every** error, not only the first. Each one is:
    function, and inline data or raw PRQL that is disabled.
 4. **Unknown keys do not stop validation**: each unknown key is reported at its own path, and the
    known keys of the object are still validated. A missing required key is reported at the object.
-5. **Depth first**: if any node is nested deeper than `max_depth`, only `depth_exceeded` errors are
+5. **`null` is a value**: a key set to `null` is present, not absent. Where `null` is not accepted
+   (for example `side`, `by`, `direction`, `offset` or `args`), it is a node of the wrong JSON type.
+6. **Depth first**: if any node is nested deeper than `max_depth`, only `depth_exceeded` errors are
    reported (one per shallowest offending node) and nothing else is validated.
 
 ### Codes
