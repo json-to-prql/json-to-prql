@@ -4,7 +4,7 @@ TypeScript types and constants for the [json-to-prql](https://github.com/json-to
 document format. Generated from the JSON Schema of the spec; no runtime dependencies.
 
 Use it in the front end that builds the queries. The back end turns them into PRQL with
-[`json-to-prql`](https://www.npmjs.com/package/json-to-prql).
+[`@json-to-prql/core`](https://www.npmjs.com/package/@json-to-prql/core).
 
 ```sh
 npm install @json-to-prql/types

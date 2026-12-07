@@ -67,7 +67,7 @@ And `prqlc` turns it into SQL for your database.
 
 | Language                | Package               | Folder                              |
 | ----------------------- | --------------------- | ----------------------------------- |
-| JavaScript / TypeScript | `json-to-prql`        | [`packages/js`](packages/js/)       |
+| JavaScript / TypeScript | `@json-to-prql/core`  | [`packages/js`](packages/js/)       |
 | TypeScript types only   | `@json-to-prql/types` | [`packages/types`](packages/types/) |
 
 Other languages will follow. Every implementation produces byte-identical PRQL, checked by a

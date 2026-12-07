@@ -12,7 +12,7 @@ changelogs; the [`Release`](.github/workflows/release.yml) workflow publishes th
 2. After the merge, the workflow opens or updates the **Version Packages** pull request. It bumps
    the versions, writes the `CHANGELOG.md` files and deletes the changesets.
 3. **Merge the Version Packages pull request to release.** The workflow builds, checks and
-   publishes the packages, pushes the git tags (`json-to-prql@0.1.0`, ...) and creates the GitHub
+   publishes the packages, pushes the git tags (`@json-to-prql/core@0.1.0`, ...) and creates the GitHub
    releases.
 
 A pull request opened by the workflow does not start CI by itself: close and reopen the Version
@@ -23,7 +23,7 @@ request until its `Release` run has finished, merge nothing else.
 
 ## Versions
 
-- `json-to-prql` and `@json-to-prql/types` always share a version.
+- `@json-to-prql/core` and `@json-to-prql/types` always share a version.
 - While the format is not stable, the version is `0.x`: a breaking change is a `minor`, anything
   else a `patch`.
 - From `1.0.0`, the packages follow the version of the spec: spec `1.3` is implemented by `1.3.x`.
@@ -32,15 +32,15 @@ A published version can never be replaced: fix forward with a new patch version.
 
 ## One-time setup
 
-npm can only trust a publisher for a package that already exists, so the first publish is a manual
-`0.0.0` stub. Do these steps once, in order.
+npm can only trust a publisher for a package that already exists, so the first publish of
+a package is manual. Do these steps once, in order.
 
 1. **Let the workflow open pull requests.** In the organization and then in the repository,
    _Settings → Actions → General → Workflow permissions_: enable **Allow GitHub Actions to create
    and approve pull requests**.
 2. **The `npm` environment.** In the repository's _Settings → Environments_, create an environment
    named exactly `npm`, and restrict its deployment branches to `main`.
-3. **The stub.** With both packages at `0.0.0`, from a clean checkout of `main`:
+3. **The first publish.** From a clean checkout of `main`:
 
    ```sh
    pnpm install --frozen-lockfile
@@ -51,15 +51,15 @@ npm can only trust a publisher for a package that already exists, so the first p
 4. **The trusted publisher**, with npm 11.15 or later:
 
    ```sh
-   npm trust github json-to-prql --file release.yml --repo json-to-prql/json-to-prql --environment npm --allow-publish
+   npm trust github @json-to-prql/core --file release.yml --repo json-to-prql/json-to-prql --environment npm --allow-publish
    npm trust github @json-to-prql/types --file release.yml --repo json-to-prql/json-to-prql --environment npm --allow-publish
    ```
 
-5. **Merge the Version Packages pull request.** It publishes the first real version.
+5. **Merge the Version Packages pull request.** From here on, the workflow publishes.
 6. **Lock it down.** On npm, for each package, _Settings → Publishing access_: require two-factor
    authentication and disallow tokens.
 
 ## Adding a package
 
-A new package under `packages/` starts at `0.0.0`, is added to the `fixed` group in
+A new package under `packages/` is added to the `fixed` group in
 `.changeset/config.json`, and needs steps 3 and 4 above for its name before its first release.
