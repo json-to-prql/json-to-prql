@@ -6,7 +6,7 @@
   "changelog": ["@changesets/changelog-github", { "repo": "json-to-prql/json-to-prql" }],
   "commit": false,
   "ignore": [],
-  "fixed": [["json-to-prql", "@json-to-prql/types"]],
+  "fixed": [["@json-to-prql/core", "@json-to-prql/types"]],
   "linked": [],
   "updateInternalDependencies": "patch",
   "changedFilePatterns": [

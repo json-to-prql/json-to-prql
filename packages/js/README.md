@@ -1,4 +1,4 @@
-# json-to-prql
+# @json-to-prql/core
 
 Turn a JSON query document into [PRQL](https://prql-lang.org).
 
@@ -16,13 +16,13 @@ SQL dialect of your database.
 ## Install
 
 ```sh
-npm install json-to-prql prqlc
+npm install @json-to-prql/core prqlc
 ```
 
 ## Use
 
 ```ts
-import { toPrql } from "json-to-prql";
+import { toPrql } from "@json-to-prql/core";
 import prqlc from "prqlc";
 
 const prql = toPrql({
@@ -79,7 +79,7 @@ when the document is invalid.
 Returns every problem, sorted by path and then by code. An empty array means the document is valid.
 
 ```ts
-import { validate } from "json-to-prql";
+import { validate } from "@json-to-prql/core";
 
 validate({
   source: "employees",
@@ -97,7 +97,7 @@ developers. Map `code` to your own messages in the front end.
 ### Errors
 
 ```ts
-import { JsonToPrqlError, toPrql } from "json-to-prql";
+import { JsonToPrqlError, toPrql } from "@json-to-prql/core";
 
 try {
   toPrql(body);
