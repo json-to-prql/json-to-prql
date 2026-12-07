@@ -1,0 +1,20 @@
+[package]
+name = "json-to-prql"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.85"
+description = "Turn a JSON query document into PRQL."
+license = "MIT"
+readme = "README.md"
+repository = "https://github.com/json-to-prql/json-to-prql"
+homepage = "https://github.com/json-to-prql/json-to-prql/tree/main/packages/rust#readme"
+documentation = "https://docs.rs/json-to-prql"
+keywords = ["prql", "json", "query", "sql", "query-builder"]
+categories = ["database", "web-programming"]
+include = ["/src/**/*.rs", "/README.md", "/LICENSE", "/CHANGELOG.md"]
+
+[lib]
+name = "json_to_prql"
+
+[dependencies]
+serde_json = "1.0.100"

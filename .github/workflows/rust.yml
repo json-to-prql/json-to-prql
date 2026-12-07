@@ -1,0 +1,56 @@
+name: Rust
+
+on:
+  pull_request:
+    paths: &paths
+      - "packages/rust/**"
+      - "spec/**"
+      - "fixtures/**"
+      - "README.md"
+      - ".github/workflows/rust.yml"
+  push:
+    branches: [main]
+    paths: *paths
+
+permissions:
+  contents: read
+
+concurrency:
+  group: rust-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  CARGO_TERM_COLOR: always
+
+jobs:
+  test:
+    name: test (Rust ${{ matrix.toolchain }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        # The oldest version the crate supports (`rust-version` in Cargo.toml) and the latest
+        # stable one.
+        toolchain: ["1.85", "stable"]
+    defaults:
+      run:
+        working-directory: packages/rust
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+      - name: Install the toolchain
+        env:
+          TOOLCHAIN: ${{ matrix.toolchain }}
+        run: |
+          rustup toolchain install "$TOOLCHAIN" --profile minimal --component rustfmt,clippy --no-self-update
+          rustup default "$TOOLCHAIN"
+      - run: cargo fmt --check
+      - run: cargo clippy --all-targets --locked -- -D warnings
+      - run: cargo test --locked
+      - name: Test with the number and map features of serde_json
+        run: cargo test --locked --features serde_json/arbitrary_precision,serde_json/preserve_order
+      - name: Build the documentation
+        env:
+          RUSTDOCFLAGS: -D warnings
+        run: cargo doc --no-deps --locked
+      - name: Check what would be published
+        run: scripts/check-package.sh

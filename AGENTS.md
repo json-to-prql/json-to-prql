@@ -25,7 +25,9 @@ choice is open, pick the stricter behaviour (reject with an existing error code)
 
 ## Hard rules
 
-- **Zero runtime dependencies** in every published package.
+- **Zero runtime dependencies** in every published package. The one exception is the Rust crate,
+  which depends on `serde_json` and on nothing else: the standard library of Rust has no JSON,
+  and `serde_json::Value` is the decoded value its users already have.
 - **Deterministic output.** The PRQL text must be byte-identical in every language: no locale- or
   platform-dependent formatting, no dependence on map iteration order.
 - **Every PRQL example compiles.** Each `expected.prql` is compiled in CI with the pinned `prqlc`.
@@ -49,6 +51,7 @@ packages/
   types/     @json-to-prql/types (generated from the schema)
   js/        @json-to-prql/core for npm (TypeScript reference implementation)
   python/    json-to-prql for PyPI (import json_to_prql)
+  rust/      json-to-prql for crates.io (use json_to_prql)
 ```
 
 ## Commands
@@ -75,6 +78,17 @@ uv run pytest -q
 uv build && uv run python scripts/check_dist.py
 ```
 
+Rust (`packages/rust`, with Cargo and a toolchain from [rustup](https://rustup.rs)):
+
+```sh
+cd packages/rust
+cargo fmt --check              # `cargo fmt` rewrites
+cargo clippy --all-targets -- -D warnings
+cargo test
+RUSTDOCFLAGS="-D warnings" cargo doc --no-deps
+scripts/check-package.sh       # `--allow-dirty` with uncommitted changes
+```
+
 All of them must pass before a change is considered done.
 
 ## TypeScript conventions
@@ -97,6 +111,27 @@ All of them must pass before a change is considered done.
 - Tests live in `tests/` and go through the public API whenever possible.
 - The version is the `version` of `pyproject.toml`, changed by hand together with `CHANGELOG.md`
   (see `RELEASING.md`).
+
+## Rust conventions
+
+- Rust stable, edition 2024. The oldest supported version is the `rust-version` of `Cargo.toml`,
+  and CI tests it. `#![forbid(unsafe_code)]`, and every public item is documented with an example
+  that runs as a test.
+- The public API is what `src/lib.rs` exports: `to_prql` and `validate` for a
+  `serde_json::Value`, `to_prql_str` and `validate_str` for JSON text, and the error types. Every
+  module is private and mirrors the layers of `packages/js/src/` (`parse`, `policy`, `emit`,
+  `utils`).
+- JSON text is read by the crate itself (`src/json.rs`), not by `serde_json`: a repeated key keeps
+  its last value, an escaped lone surrogate is reported where the string is used, and what is
+  nested deeper than `max_depth` is never built. Both inputs become the same internal value, so
+  the parsers are written once.
+- Internal helpers are one module per domain in `src/utils/` (`identifier::quote(...)`,
+  `number::format(...)`), with their unit tests next to them. The other tests live in `tests/` and
+  go through the public API.
+- `Cargo.lock` is committed, so that CI and releases build what was tested; it has no effect on
+  the users of the crate.
+- The version is the `version` of `Cargo.toml`, changed by hand together with `CHANGELOG.md` (see
+  `RELEASING.md`).
 
 ## Adding a language
 

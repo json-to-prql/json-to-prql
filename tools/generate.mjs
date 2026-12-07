@@ -5,10 +5,11 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname } from "node:path";
 import { build } from "./build-schema.mjs";
 import * as python from "./generate/python.mjs";
+import * as rust from "./generate/rust.mjs";
 import * as typescript from "./generate/typescript.mjs";
 import { root } from "./lib/data.mjs";
 
-const languages = [typescript, python];
+const languages = [typescript, python, rust];
 
 async function files() {
   const generated = await Promise.all(languages.map((language) => language.files()));
