@@ -1,7 +1,7 @@
 # Releasing
 
 Each language has its own release flow and its own versions:
-[npm](#npm-packages) and [Python](#python-package).
+[npm](#npm-packages), [Python](#python-package) and [Rust](#rust-crate).
 
 ## npm packages
 
@@ -137,3 +137,81 @@ made by the workflow. Do these steps once, before the first release.
    create API tokens for the project.
 
 Do not rename `release-python.yml` or the `pypi` environment afterwards: PyPI matches both.
+
+## Rust crate
+
+`json-to-prql` on crates.io is released by the
+[`Release Rust`](.github/workflows/release-rust.yml) workflow through crates.io **trusted
+publishing** (OIDC). After the first publication there is no crates.io token anywhere.
+
+### Day to day
+
+1. In a pull request, set the new `version` in `packages/rust/Cargo.toml`, add its entry to
+   `packages/rust/CHANGELOG.md` and run `cargo check` in `packages/rust` (the lock file records
+   the version).
+2. **Merge it to release.** On a push to `main` that changes `Cargo.toml`, the workflow runs the
+   checks of the crate, packages it, verifies that it holds only the library, the README, the
+   changelog and the license, builds the packaged crate, and asks crates.io whether the version
+   exists. Only a version crates.io does not have is published; then the workflow pushes the git
+   tag `rust/v<version>`.
+
+The summary of the run says what it decided: whether the version is already on crates.io and
+whether the run publishes.
+
+A change to `Cargo.toml` that keeps the version (a new keyword, a dependency bound) runs the same
+checks and publishes nothing.
+
+To rehearse a release, run the workflow by hand (_Actions → Release Rust → Run workflow_). A
+manual run is a dry run: it checks, packages and lists the content of the crate, and never
+publishes or tags.
+
+### Versions
+
+- The Rust crate has its own version, independent of the other packages.
+- While the format is not stable, the version is `0.x`: a breaking change bumps the minor, anything
+  else the patch.
+- From `1.0.0`, the crate follows the version of the spec: spec `1.3` is implemented by `1.3.x`.
+
+A published version can never be replaced: fix forward with a new patch version. `cargo yank`
+only stops new projects from choosing a version.
+
+### One-time setup
+
+crates.io can only trust a publisher for a crate that already exists, so the first publication is
+manual, with an API token. Do these steps once, in order.
+
+1. **The `crates-io` environment.** In the repository's _Settings → Environments_, create an
+   environment named exactly `crates-io`, and restrict its deployment branches to `main`.
+2. **The first publication.** Sign in to [crates.io](https://crates.io) with the GitHub account
+   that will own the crate, verify its email address and create an API token with the scope
+   `publish-new` (_Account Settings → API Tokens_). Then, from a clean checkout of `main`:
+
+   ```sh
+   cd packages/rust
+   scripts/check-package.sh
+   cargo publish --locked --token <token>
+   git tag rust/v0.1.0
+   git push origin rust/v0.1.0
+   ```
+
+   Revoke the token on crates.io right after.
+3. **The trusted publisher.** On crates.io, open the crate's _Settings → Trusted Publishing_, add
+   a GitHub publisher with:
+
+   | Field             | Value              |
+   | ----------------- | ------------------ |
+   | Repository owner  | `json-to-prql`     |
+   | Repository name   | `json-to-prql`     |
+   | Workflow filename | `release-rust.yml` |
+   | Environment       | `crates-io`        |
+
+4. **Enable publishing.** In the repository's _Settings → Secrets and variables → Actions →
+   Variables_, create the repository variable `CRATES_RELEASE` with the value `enabled`. Without
+   it the workflow checks and packages the crate and never publishes.
+5. **Lock it down.** In the same settings page of the crate, turn on the option that accepts new
+   versions only through trusted publishing, and keep no API token that can publish the crate.
+
+From here on, a version that crates.io does not have is published by the workflow.
+
+Do not rename `release-rust.yml` or the `crates-io` environment afterwards: crates.io matches
+both.
