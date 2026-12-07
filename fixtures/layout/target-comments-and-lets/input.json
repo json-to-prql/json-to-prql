@@ -1,0 +1,29 @@
+{
+  "name": "Average salary by department",
+  "description": "Used by the HR dashboard",
+  "source": {
+    "ref": "b"
+  },
+  "transforms": [
+    {
+      "take": 1
+    }
+  ],
+  "let": [
+    {
+      "name": "a",
+      "source": "employees"
+    },
+    {
+      "name": "b",
+      "source": {
+        "ref": "a"
+      },
+      "transforms": [
+        {
+          "take": 5
+        }
+      ]
+    }
+  ]
+}

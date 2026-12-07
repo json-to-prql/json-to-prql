@@ -1,0 +1,6 @@
+let high_earners = (
+  from employees
+)
+
+from h = high_earners
+select {h.id}

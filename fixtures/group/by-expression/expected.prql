@@ -1,0 +1,2 @@
+from employees
+group {year = (this.hired_at | date.trunc "year"), this.department} (aggregate {hires = count this})

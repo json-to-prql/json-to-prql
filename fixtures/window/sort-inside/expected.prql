@@ -1,0 +1,5 @@
+from prices
+window rolling:7 (
+  sort {this.day}
+  derive {avg_7d = average this.price}
+)

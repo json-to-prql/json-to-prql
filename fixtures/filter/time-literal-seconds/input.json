@@ -1,0 +1,14 @@
+{
+  "source": "employees",
+  "transforms": [
+    {
+      "filter": {
+        "field": "opens_at",
+        "operator": "<",
+        "value": {
+          "time": "08:30:15.250"
+        }
+      }
+    }
+  ]
+}

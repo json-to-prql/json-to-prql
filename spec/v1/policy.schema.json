@@ -1,0 +1,189 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://json-to-prql.dev/spec/v1/policy.schema.json",
+  "title": "json-to-prql options, version 1",
+  "type": "object",
+  "properties": {
+    "target": {
+      "type": "string",
+      "pattern": "^sql\\.[a-z]+$"
+    },
+    "comments": {
+      "type": "boolean"
+    },
+    "policy": {
+      "type": "object",
+      "properties": {
+        "allowed_sources": {
+          "type": "array",
+          "items": {
+            "oneOf": [
+              {
+                "type": "string",
+                "minLength": 1
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "table": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "schema": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "database": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "columns": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "minItems": 1,
+                    "uniqueItems": true
+                  }
+                },
+                "required": [
+                  "table"
+                ],
+                "additionalProperties": false,
+                "dependentRequired": {
+                  "database": [
+                    "schema"
+                  ]
+                }
+              }
+            ]
+          }
+        },
+        "required_filters": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "table": {
+                "type": "string",
+                "minLength": 1
+              },
+              "schema": {
+                "type": "string",
+                "minLength": 1
+              },
+              "database": {
+                "type": "string",
+                "minLength": 1
+              },
+              "filter": {
+                "$ref": "schema.json#/$defs/condition"
+              }
+            },
+            "required": [
+              "table",
+              "filter"
+            ],
+            "additionalProperties": false,
+            "dependentRequired": {
+              "database": [
+                "schema"
+              ]
+            }
+          }
+        },
+        "allowed_functions": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "lower",
+              "upper",
+              "trim",
+              "ltrim",
+              "rtrim",
+              "length",
+              "substring",
+              "replace",
+              "contains",
+              "starts_with",
+              "ends_with",
+              "abs",
+              "floor",
+              "ceil",
+              "sqrt",
+              "exp",
+              "ln",
+              "log10",
+              "sin",
+              "cos",
+              "tan",
+              "asin",
+              "acos",
+              "atan",
+              "degrees",
+              "radians",
+              "round",
+              "pow",
+              "log",
+              "pi",
+              "now",
+              "format_date",
+              "date_trunc",
+              "date_diff",
+              "count",
+              "count_distinct",
+              "sum",
+              "average",
+              "min",
+              "max",
+              "stddev",
+              "any",
+              "all",
+              "concat_array",
+              "row_number",
+              "rank",
+              "rank_dense",
+              "lag",
+              "lead",
+              "first",
+              "last"
+            ]
+          }
+        },
+        "max_take": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "clamp_take": {
+          "type": "boolean"
+        },
+        "default_take": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "max_depth": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "max_joins": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "allow_raw_prql": {
+          "type": "boolean"
+        },
+        "allow_inline_data": {
+          "type": "boolean"
+        },
+        "allow_backslashes": {
+          "type": "boolean"
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    }
+  },
+  "required": [],
+  "additionalProperties": false
+}

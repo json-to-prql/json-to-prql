@@ -1,0 +1,15 @@
+{
+  "source": "employees",
+  "transforms": [
+    {
+      "filter": {
+        "field": "age",
+        "operator": "between",
+        "value": [
+          18,
+          30
+        ]
+      }
+    }
+  ]
+}

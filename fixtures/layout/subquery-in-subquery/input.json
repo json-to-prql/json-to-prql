@@ -1,0 +1,50 @@
+{
+  "source": "employees",
+  "transforms": [
+    {
+      "join": {
+        "source": "departments",
+        "transforms": [
+          {
+            "join": {
+              "source": "regions",
+              "transforms": [
+                {
+                  "filter": {
+                    "field": "active",
+                    "operator": "==",
+                    "value": true
+                  }
+                }
+              ]
+            },
+            "alias": "r",
+            "on": [
+              {
+                "left": "region_id",
+                "right": "id"
+              }
+            ]
+          },
+          {
+            "select": [
+              "departments.id",
+              "departments.title",
+              {
+                "field": "r.name",
+                "alias": "region"
+              }
+            ]
+          }
+        ]
+      },
+      "alias": "d",
+      "on": [
+        {
+          "left": "department_id",
+          "right": "id"
+        }
+      ]
+    }
+  ]
+}

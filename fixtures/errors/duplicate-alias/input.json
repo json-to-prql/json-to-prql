@@ -1,0 +1,29 @@
+{
+  "source": {
+    "table": "employees",
+    "alias": "e"
+  },
+  "transforms": [
+    {
+      "join": "departments",
+      "alias": "e",
+      "using": [
+        "id"
+      ]
+    },
+    {
+      "join": "regions",
+      "alias": "r",
+      "using": [
+        "id"
+      ]
+    },
+    {
+      "join": "countries",
+      "alias": "r",
+      "using": [
+        "id"
+      ]
+    }
+  ]
+}

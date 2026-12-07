@@ -1,0 +1,2 @@
+from prices
+window (derive {total = sum this.price})

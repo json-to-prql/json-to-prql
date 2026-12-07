@@ -1,0 +1,14 @@
+{
+  "source": "select",
+  "transforms": [
+    {
+      "join": "text",
+      "using": [
+        "id"
+      ]
+    },
+    {
+      "append": "count"
+    }
+  ]
+}

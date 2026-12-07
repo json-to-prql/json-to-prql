@@ -1,0 +1,11 @@
+{
+  "source": "employees",
+  "transforms": [
+    {
+      "select": [
+        "name",
+        "salary"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "source": "employees",
+  "transforms": [
+    {
+      "derive": [
+        {
+          "alias": "a",
+          "expr": {
+            "fn": "upper",
+            "args": [
+              {
+                "field": "n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "aggregate": [
+        {
+          "alias": "s",
+          "type": "sum",
+          "field": "x"
+        }
+      ]
+    }
+  ]
+}

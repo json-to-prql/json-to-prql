@@ -1,0 +1,14 @@
+{
+  "source": "metrics",
+  "transforms": [
+    {
+      "aggregate": [
+        {
+          "alias": "result",
+          "type": "count_distinct",
+          "field": "value"
+        }
+      ]
+    }
+  ]
+}

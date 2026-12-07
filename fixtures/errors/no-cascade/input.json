@@ -1,0 +1,24 @@
+{
+  "source": "employees",
+  "transforms": [
+    {
+      "filtr": {
+        "field": "na`me",
+        "operator": "like"
+      }
+    },
+    {
+      "group": [
+        "a"
+      ],
+      "transforms": [
+        {
+          "join": "select",
+          "using": [
+            "bad`"
+          ]
+        }
+      ]
+    }
+  ]
+}

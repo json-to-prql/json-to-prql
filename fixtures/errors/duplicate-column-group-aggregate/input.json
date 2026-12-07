@@ -1,0 +1,20 @@
+{
+  "source": "employees",
+  "transforms": [
+    {
+      "group": [
+        "country"
+      ],
+      "aggregate": [
+        {
+          "alias": "country",
+          "type": "count"
+        },
+        {
+          "alias": "people",
+          "type": "count"
+        }
+      ]
+    }
+  ]
+}

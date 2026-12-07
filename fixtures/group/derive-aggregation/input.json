@@ -1,0 +1,21 @@
+{
+  "source": "employees",
+  "transforms": [
+    {
+      "group": [
+        "department"
+      ],
+      "transforms": [
+        {
+          "derive": [
+            {
+              "alias": "dept_total",
+              "type": "sum",
+              "field": "salary"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

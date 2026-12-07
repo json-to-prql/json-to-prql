@@ -1,0 +1,2 @@
+from e = employees
+derive {label = f"{e.`first name`}-{this.id}"}

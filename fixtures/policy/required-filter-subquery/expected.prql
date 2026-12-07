@@ -1,0 +1,6 @@
+from contractors
+join m = (
+  from boss = employees
+  filter this.tenant_id == 42
+  filter this.level > 3
+) (this.manager_id == that.id)

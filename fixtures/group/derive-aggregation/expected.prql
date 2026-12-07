@@ -1,0 +1,2 @@
+from employees
+group {this.department} (derive {dept_total = sum this.salary})

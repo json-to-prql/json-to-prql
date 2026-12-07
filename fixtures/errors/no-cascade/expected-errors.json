@@ -1,0 +1,10 @@
+[
+  {
+    "code": "unknown_transform",
+    "path": "/transforms/0"
+  },
+  {
+    "code": "transform_not_allowed_here",
+    "path": "/transforms/1/transforms/0"
+  }
+]

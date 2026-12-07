@@ -1,0 +1,5 @@
+from employees
+group {this.department} (
+  sort {-this.salary}
+  derive {rank_in_dept = rank 1}
+)

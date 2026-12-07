@@ -1,0 +1,6 @@
+[
+  {
+    "code": "invalid_literal",
+    "path": "/transforms/0/filter/value/timestamp"
+  }
+]

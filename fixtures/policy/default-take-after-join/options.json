@@ -1,0 +1,6 @@
+{
+  "policy": {
+    "default_take": 10,
+    "max_take": 100
+  }
+}

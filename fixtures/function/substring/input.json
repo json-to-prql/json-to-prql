@@ -1,0 +1,22 @@
+{
+  "source": "employees",
+  "transforms": [
+    {
+      "derive": [
+        {
+          "alias": "result",
+          "expr": {
+            "fn": "substring",
+            "args": [
+              {
+                "field": "value"
+              },
+              1,
+              3
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

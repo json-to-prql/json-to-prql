@@ -1,0 +1,34 @@
+{
+  "source": {
+    "table": "employees",
+    "alias": "e"
+  },
+  "transforms": [
+    {
+      "join": "departments",
+      "alias": "d",
+      "on": [
+        {
+          "left": "department_id",
+          "right": "id"
+        }
+      ]
+    },
+    {
+      "filter": {
+        "field": "e.salary",
+        "operator": ">",
+        "value": 1000
+      }
+    },
+    {
+      "select": [
+        "e.name",
+        {
+          "field": "d.name",
+          "alias": "department"
+        }
+      ]
+    }
+  ]
+}

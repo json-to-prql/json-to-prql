@@ -1,0 +1,2 @@
+from employees
+select {this.id, anual = this.salary * 12}

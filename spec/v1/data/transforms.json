@@ -1,0 +1,58 @@
+[
+  {
+    "key": "select",
+    "contexts": ["root", "group"]
+  },
+  {
+    "key": "derive",
+    "contexts": ["root", "group", "window"]
+  },
+  {
+    "key": "filter",
+    "contexts": ["root"]
+  },
+  {
+    "key": "sort",
+    "contexts": ["root", "group", "window"]
+  },
+  {
+    "key": "take",
+    "contexts": ["root", "group"]
+  },
+  {
+    "key": "group",
+    "contexts": ["root"]
+  },
+  {
+    "key": "aggregate",
+    "contexts": ["root", "group"]
+  },
+  {
+    "key": "join",
+    "contexts": ["root"]
+  },
+  {
+    "key": "window",
+    "contexts": ["root", "group"]
+  },
+  {
+    "key": "append",
+    "contexts": ["root"]
+  },
+  {
+    "key": "union",
+    "contexts": ["root"]
+  },
+  {
+    "key": "intersect",
+    "contexts": ["root"]
+  },
+  {
+    "key": "remove",
+    "contexts": ["root"]
+  },
+  {
+    "key": "distinct",
+    "contexts": ["root"]
+  }
+]

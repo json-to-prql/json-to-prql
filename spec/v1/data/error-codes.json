@@ -1,0 +1,107 @@
+[
+  {
+    "code": "invalid_document",
+    "description": "The document, or a node of it, has the wrong shape: wrong JSON type, missing required key, unknown key, value out of range.",
+    "structural": true
+  },
+  {
+    "code": "unknown_transform",
+    "description": "A transform object has no known principal key.",
+    "structural": true
+  },
+  {
+    "code": "ambiguous_transform",
+    "description": "A transform object has more than one principal key.",
+    "structural": true
+  },
+  {
+    "code": "transform_not_allowed_here",
+    "description": "The transform cannot be used in this pipeline (for example `join` inside `group`).",
+    "structural": true
+  },
+  {
+    "code": "invalid_identifier",
+    "description": "A column, table, alias or `let` name cannot be emitted safely, or is a forbidden name.",
+    "structural": false
+  },
+  {
+    "code": "unknown_operator",
+    "description": "Unknown comparison operator or expression operator.",
+    "structural": true
+  },
+  {
+    "code": "invalid_operator_value",
+    "description": "`value` does not match what the comparison operator expects.",
+    "structural": false
+  },
+  {
+    "code": "unknown_function",
+    "description": "Unknown function name or aggregation type.",
+    "structural": true
+  },
+  {
+    "code": "invalid_arguments",
+    "description": "Wrong number or kind of arguments for a function, operator or aggregation.",
+    "structural": false
+  },
+  {
+    "code": "unknown_ref",
+    "description": "`ref` does not name an earlier `let`.",
+    "structural": false
+  },
+  {
+    "code": "duplicate_name",
+    "description": "Two `let` definitions, or two relation aliases in one pipeline, share a name.",
+    "structural": false
+  },
+  {
+    "code": "duplicate_column_name",
+    "description": "Two items of a `select`, `derive`, `aggregate` or `group` list produce the same column name, or an `aggregate` item is named like a key of its `group`.",
+    "structural": false
+  },
+  {
+    "code": "table_name_conflict",
+    "description": "A table without schema, or a `let`, uses a name of the PRQL standard library.",
+    "structural": false
+  },
+  {
+    "code": "invalid_literal",
+    "description": "A literal cannot be represented: malformed date, time or timestamp, non-finite number, integer outside the safe range, lone surrogate in a string, a string with a backslash that is not enabled, with two single quotes in a row, or with a backslash and a single quote.",
+    "structural": false
+  },
+  {
+    "code": "source_not_allowed",
+    "description": "Policy: the table is not in `allowed_sources`.",
+    "structural": false
+  },
+  {
+    "code": "function_not_allowed",
+    "description": "Policy: the function or aggregation is not in `allowed_functions`.",
+    "structural": false
+  },
+  {
+    "code": "take_exceeds_limit",
+    "description": "Policy: a `take` is larger than `max_take`.",
+    "structural": false
+  },
+  {
+    "code": "depth_exceeded",
+    "description": "The JSON nesting depth is larger than `max_depth`.",
+    "structural": false
+  },
+  {
+    "code": "joins_exceeded",
+    "description": "Policy: the document has more `join` transforms than `max_joins`.",
+    "structural": false
+  },
+  {
+    "code": "raw_prql_disabled",
+    "description": "`{ \"prql\": ... }` is used but `allow_raw_prql` is not enabled.",
+    "structural": false
+  },
+  {
+    "code": "inline_data_disabled",
+    "description": "`records` or `columns`/`data` is used but `allow_inline_data` is not enabled.",
+    "structural": false
+  }
+]

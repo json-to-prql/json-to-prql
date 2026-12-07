@@ -1,0 +1,12 @@
+let active = (
+  from employees
+  filter this.active == true
+)
+
+let seniors = (
+  from active
+  filter this.age >= 50
+)
+
+from seniors
+take 10

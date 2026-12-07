@@ -1,0 +1,12 @@
+{
+  "source": "employees",
+  "transforms": [
+    {
+      "filter": {
+        "field": "a",
+        "operator": "is_null",
+        "value": 1
+      }
+    }
+  ]
+}

@@ -1,0 +1,5 @@
+from employees
+join d = (
+  from departments
+  filter this.active == true
+) (this.department_id == that.id)

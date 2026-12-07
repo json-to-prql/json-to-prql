@@ -1,0 +1,17 @@
+{
+  "source": "employees",
+  "transforms": [
+    {
+      "group": [
+        "department"
+      ],
+      "aggregate": [
+        {
+          "alias": "avg_salary",
+          "type": "average",
+          "field": "salary"
+        }
+      ]
+    }
+  ]
+}

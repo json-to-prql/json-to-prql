@@ -1,0 +1,2 @@
+from orders
+aggregate {total = count this, revenue = sum (this.price * this.qty)}

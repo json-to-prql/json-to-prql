@@ -1,0 +1,14 @@
+{
+  "source": "employees",
+  "transforms": [
+    {
+      "aggregate": [
+        {
+          "alias": "n",
+          "type": "count",
+          "field": "id"
+        }
+      ]
+    }
+  ]
+}

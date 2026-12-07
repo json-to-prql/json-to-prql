@@ -1,0 +1,8 @@
+{
+  "source": "contractors",
+  "transforms": [
+    {
+      "remove": "employees"
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+from employees
+select {this.id, this.name}
+append (
+  from contractors
+  select {this.id, this.name}
+)

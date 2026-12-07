@@ -1,0 +1,15 @@
+{
+  "source": "employees",
+  "transforms": [
+    {
+      "group": [
+        "a"
+      ],
+      "transforms": [
+        {
+          "take": 1
+        }
+      ]
+    }
+  ]
+}

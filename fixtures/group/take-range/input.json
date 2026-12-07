@@ -1,0 +1,21 @@
+{
+  "source": "employees",
+  "transforms": [
+    {
+      "group": [
+        "department"
+      ],
+      "transforms": [
+        {
+          "sort": [
+            "-salary"
+          ]
+        },
+        {
+          "take": 2,
+          "offset": 1
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "source": "prices",
+  "transforms": [
+    {
+      "window": {},
+      "transforms": [
+        {
+          "derive": [
+            {
+              "alias": "total",
+              "type": "sum",
+              "field": "price"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

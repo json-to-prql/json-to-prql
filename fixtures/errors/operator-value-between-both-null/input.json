@@ -1,0 +1,15 @@
+{
+  "source": "employees",
+  "transforms": [
+    {
+      "filter": {
+        "field": "a",
+        "operator": "between",
+        "value": [
+          null,
+          null
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "source": "events",
+  "transforms": [
+    {
+      "select": [
+        "case",
+        "type",
+        "let",
+        "null",
+        "true"
+      ]
+    }
+  ]
+}

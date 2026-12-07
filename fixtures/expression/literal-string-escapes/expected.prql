@@ -1,0 +1,2 @@
+from employees
+derive {result = "say \"hi\"\\ tab\there\nnew\rline \u{1} \u{7f}"}

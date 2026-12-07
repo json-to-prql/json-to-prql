@@ -1,0 +1,14 @@
+{
+  "source": {
+    "table": "employees",
+    "alias": "e"
+  },
+  "transforms": [
+    {
+      "distinct": [
+        "e.country",
+        "e.city"
+      ]
+    }
+  ]
+}

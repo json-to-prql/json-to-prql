@@ -1,0 +1,2 @@
+from employees
+filter this.email ~= "^[a-z]+@example\\.com$"

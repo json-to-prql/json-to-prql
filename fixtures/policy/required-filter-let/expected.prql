@@ -1,0 +1,7 @@
+let staff = (
+  from employees
+  filter this.tenant_id == 42
+  select {this.id, this.name}
+)
+
+from staff

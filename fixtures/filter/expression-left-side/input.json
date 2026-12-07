@@ -1,0 +1,22 @@
+{
+  "source": "employees",
+  "transforms": [
+    {
+      "filter": {
+        "expr": {
+          "op": "+",
+          "args": [
+            {
+              "field": "salary"
+            },
+            {
+              "field": "bonus"
+            }
+          ]
+        },
+        "operator": ">",
+        "value": 5000
+      }
+    }
+  ]
+}

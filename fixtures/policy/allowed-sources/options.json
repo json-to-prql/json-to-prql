@@ -1,0 +1,11 @@
+{
+  "policy": {
+    "allowed_sources": [
+      "employees",
+      {
+        "table": "departments",
+        "schema": "public"
+      }
+    ]
+  }
+}

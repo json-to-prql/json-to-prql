@@ -1,0 +1,6 @@
+from employees
+select {this.id, this.name}
+append by:name (
+  from archived_employees
+  select {this.name, this.left_at}
+)

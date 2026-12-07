@@ -1,0 +1,7 @@
+let active_departments = (
+  from departments
+  filter this.active == true
+)
+
+from employees
+join d = active_departments (this.department_id == that.id)

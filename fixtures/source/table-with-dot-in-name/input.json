@@ -1,0 +1,6 @@
+{
+  "source": {
+    "table": "v1.events",
+    "schema": "raw"
+  }
+}

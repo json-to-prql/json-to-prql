@@ -1,0 +1,2 @@
+from employees
+derive {result = f"{{{this.code}}} \"quoted\" \\ back\nline"}

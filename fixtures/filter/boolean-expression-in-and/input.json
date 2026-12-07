@@ -1,0 +1,36 @@
+{
+  "source": "employees",
+  "transforms": [
+    {
+      "filter": {
+        "and": [
+          {
+            "expr": {
+              "field": "active"
+            }
+          },
+          {
+            "expr": {
+              "op": "or",
+              "args": [
+                {
+                  "field": "vip"
+                },
+                {
+                  "field": "staff"
+                }
+              ]
+            }
+          },
+          {
+            "not": {
+              "expr": {
+                "field": "deleted"
+              }
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

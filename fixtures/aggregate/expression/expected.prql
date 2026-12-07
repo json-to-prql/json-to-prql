@@ -1,0 +1,2 @@
+from employees
+aggregate {ratio = (sum this.won) / (count this), avg_rounded = ((average this.salary) | math.round 2)}

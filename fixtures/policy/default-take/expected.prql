@@ -1,0 +1,3 @@
+from employees
+sort {this.id}
+take 50

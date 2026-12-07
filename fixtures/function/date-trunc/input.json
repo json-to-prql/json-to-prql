@@ -1,0 +1,21 @@
+{
+  "source": "employees",
+  "transforms": [
+    {
+      "derive": [
+        {
+          "alias": "result",
+          "expr": {
+            "fn": "date_trunc",
+            "args": [
+              {
+                "field": "created_at"
+              },
+              "month"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

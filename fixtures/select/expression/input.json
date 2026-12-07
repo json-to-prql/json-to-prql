@@ -1,0 +1,22 @@
+{
+  "source": "employees",
+  "transforms": [
+    {
+      "select": [
+        "id",
+        {
+          "expr": {
+            "op": "*",
+            "args": [
+              {
+                "field": "salary"
+              },
+              12
+            ]
+          },
+          "alias": "anual"
+        }
+      ]
+    }
+  ]
+}

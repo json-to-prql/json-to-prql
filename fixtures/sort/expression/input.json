@@ -1,0 +1,33 @@
+{
+  "source": "employees",
+  "transforms": [
+    {
+      "sort": [
+        {
+          "expr": {
+            "op": "+",
+            "args": [
+              {
+                "field": "salary"
+              },
+              {
+                "field": "bonus"
+              }
+            ]
+          },
+          "direction": "desc"
+        },
+        {
+          "expr": {
+            "fn": "lower",
+            "args": [
+              {
+                "field": "name"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

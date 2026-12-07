@@ -1,0 +1,18 @@
+[
+  {
+    "code": "invalid_literal",
+    "path": "/transforms/0/filter/value"
+  },
+  {
+    "code": "invalid_literal",
+    "path": "/transforms/1/filter/value"
+  },
+  {
+    "code": "invalid_literal",
+    "path": "/transforms/2/filter/value"
+  },
+  {
+    "code": "invalid_literal",
+    "path": "/transforms/3/derive/0/expr/concat/0"
+  }
+]

@@ -1,0 +1,2 @@
+from employees
+filter this.seen_at > @2024-02-29T23:59:59

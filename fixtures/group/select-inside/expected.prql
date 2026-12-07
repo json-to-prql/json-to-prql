@@ -1,0 +1,6 @@
+from employees
+group {this.department} (
+  sort {this.hired_at}
+  select {this.name, this.hired_at}
+  take 3
+)

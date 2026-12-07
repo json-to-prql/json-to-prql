@@ -1,0 +1,22 @@
+{
+  "policy": {
+    "required_filters": [
+      {
+        "table": "employees",
+        "filter": {
+          "field": "tenant_id",
+          "operator": "==",
+          "value": 42
+        }
+      },
+      {
+        "table": "departments",
+        "filter": {
+          "field": "tenant_id",
+          "operator": "==",
+          "value": 42
+        }
+      }
+    ]
+  }
+}

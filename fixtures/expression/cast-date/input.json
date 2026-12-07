@@ -1,0 +1,18 @@
+{
+  "source": "employees",
+  "transforms": [
+    {
+      "derive": [
+        {
+          "alias": "result",
+          "expr": {
+            "cast": {
+              "field": "value"
+            },
+            "to": "date"
+          }
+        }
+      ]
+    }
+  ]
+}

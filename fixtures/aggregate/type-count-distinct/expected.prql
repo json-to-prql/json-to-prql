@@ -1,0 +1,2 @@
+from metrics
+aggregate {result = count_distinct this.value}

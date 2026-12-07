@@ -1,0 +1,2 @@
+from employees
+join side:left departments (==department_id)

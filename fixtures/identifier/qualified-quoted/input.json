@@ -1,0 +1,14 @@
+{
+  "source": {
+    "table": "events",
+    "alias": "e"
+  },
+  "transforms": [
+    {
+      "select": [
+        "e.first name",
+        "e.type"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,2 @@
+from employees
+join side:right d = departments (this.department_id == that.id)

@@ -1,0 +1,12 @@
+{
+  "source": "employees",
+  "transforms": [
+    {
+      "filter": {
+        "field": "balance",
+        "operator": "<",
+        "value": -100
+      }
+    }
+  ]
+}

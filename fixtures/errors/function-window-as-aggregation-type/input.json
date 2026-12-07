@@ -1,0 +1,13 @@
+{
+  "source": "employees",
+  "transforms": [
+    {
+      "aggregate": [
+        {
+          "alias": "m",
+          "type": "rank"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "source": "employees",
+  "transforms": [
+    {
+      "derive": [
+        {
+          "alias": "gross_salary",
+          "expr": {
+            "op": "+",
+            "args": [
+              {
+                "field": "salary"
+              },
+              {
+                "field": "bonus"
+              }
+            ]
+          }
+        },
+        {
+          "alias": "full_name",
+          "expr": {
+            "concat": [
+              {
+                "field": "first_name"
+              },
+              " ",
+              {
+                "field": "last_name"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

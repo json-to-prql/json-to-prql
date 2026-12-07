@@ -1,0 +1,28 @@
+{
+  "source": "employees",
+  "transforms": [
+    {
+      "filter": [
+        {
+          "field": "age",
+          "operator": ">=",
+          "value": 18
+        },
+        {
+          "or": [
+            {
+              "field": "country",
+              "operator": "==",
+              "value": "BR"
+            },
+            {
+              "field": "country",
+              "operator": "==",
+              "value": "PT"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

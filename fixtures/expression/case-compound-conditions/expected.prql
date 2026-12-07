@@ -1,0 +1,2 @@
+from employees
+derive {result = case [this.a > 1 && this.b < 2 => 1, (this.c | in [1, 2]) => -2, this.d == null || !(this.e == 0) => this.fallback, true => this.a + 1]}

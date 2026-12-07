@@ -1,0 +1,10 @@
+[
+  {
+    "code": "invalid_identifier",
+    "path": "/transforms/0/derive/0/expr/concat/0/field"
+  },
+  {
+    "code": "invalid_identifier",
+    "path": "/transforms/0/derive/1/expr/concat/0/field"
+  }
+]

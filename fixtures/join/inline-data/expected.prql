@@ -1,0 +1,4 @@
+from employees
+join c = (
+  from [{code = "BR", label = "Brazil"}]
+) (this.country == that.code)

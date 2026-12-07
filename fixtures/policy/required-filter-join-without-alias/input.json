@@ -1,0 +1,20 @@
+{
+  "source": "employees",
+  "transforms": [
+    {
+      "join": "departments",
+      "on": [
+        {
+          "left": "department_id",
+          "right": "id"
+        }
+      ]
+    },
+    {
+      "select": [
+        "employees.id",
+        "departments.title"
+      ]
+    }
+  ]
+}

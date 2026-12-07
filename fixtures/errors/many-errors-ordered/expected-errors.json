@@ -1,0 +1,30 @@
+[
+  {
+    "code": "table_name_conflict",
+    "path": "/source"
+  },
+  {
+    "code": "invalid_document",
+    "path": "/transforms/0/take"
+  },
+  {
+    "code": "unknown_operator",
+    "path": "/transforms/1/filter/operator"
+  },
+  {
+    "code": "invalid_document",
+    "path": "/transforms/10/take"
+  },
+  {
+    "code": "invalid_identifier",
+    "path": "/transforms/2/select/0"
+  },
+  {
+    "code": "unknown_function",
+    "path": "/transforms/3/derive/0/expr/fn"
+  },
+  {
+    "code": "invalid_document",
+    "path": "/version"
+  }
+]

@@ -1,0 +1,19 @@
+{
+  "let": [
+    {
+      "name": "staff",
+      "source": "employees",
+      "transforms": [
+        {
+          "select": [
+            "id",
+            "name"
+          ]
+        }
+      ]
+    }
+  ],
+  "source": {
+    "ref": "staff"
+  }
+}

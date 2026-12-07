@@ -1,0 +1,73 @@
+{
+  "source": "employees",
+  "transforms": [
+    {
+      "derive": [
+        {
+          "alias": "result",
+          "expr": {
+            "case": [
+              {
+                "when": {
+                  "and": [
+                    {
+                      "field": "a",
+                      "operator": ">",
+                      "value": 1
+                    },
+                    {
+                      "field": "b",
+                      "operator": "<",
+                      "value": 2
+                    }
+                  ]
+                },
+                "then": 1
+              },
+              {
+                "when": {
+                  "field": "c",
+                  "operator": "in",
+                  "value": [
+                    1,
+                    2
+                  ]
+                },
+                "then": -2
+              },
+              {
+                "when": {
+                  "or": [
+                    {
+                      "field": "d",
+                      "operator": "is_null"
+                    },
+                    {
+                      "not": {
+                        "field": "e",
+                        "operator": "==",
+                        "value": 0
+                      }
+                    }
+                  ]
+                },
+                "then": {
+                  "field": "fallback"
+                }
+              }
+            ],
+            "else": {
+              "op": "+",
+              "args": [
+                {
+                  "field": "a"
+                },
+                1
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "source": {
+    "table": "employees",
+    "alias": "e"
+  },
+  "transforms": [
+    {
+      "join": "employees",
+      "alias": "m",
+      "side": "left",
+      "on": [
+        {
+          "left": "manager_id",
+          "right": "id"
+        }
+      ]
+    },
+    {
+      "select": [
+        "e.name",
+        {
+          "field": "m.name",
+          "alias": "manager"
+        }
+      ]
+    }
+  ]
+}

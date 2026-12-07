@@ -1,0 +1,3 @@
+from employees
+filter this.a == 1
+filter this.b == 2

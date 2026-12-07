@@ -1,0 +1,3 @@
+from hr.employees
+filter this.tenant_id == 42
+join other = employees (this.id == that.id)

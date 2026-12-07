@@ -1,0 +1,33 @@
+{
+  "source": "prices",
+  "transforms": [
+    {
+      "group": [
+        "symbol"
+      ],
+      "transforms": [
+        {
+          "window": {
+            "rolling": 3
+          },
+          "transforms": [
+            {
+              "sort": [
+                "day"
+              ]
+            },
+            {
+              "derive": [
+                {
+                  "alias": "avg_3d",
+                  "type": "average",
+                  "field": "price"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

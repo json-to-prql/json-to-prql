@@ -1,0 +1,8 @@
+{
+  "source": "employees",
+  "transforms": [
+    {
+      "union": "archived_employees"
+    }
+  ]
+}

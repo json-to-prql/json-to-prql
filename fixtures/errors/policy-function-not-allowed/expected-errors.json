@@ -1,0 +1,10 @@
+[
+  {
+    "code": "function_not_allowed",
+    "path": "/transforms/0/derive/0/expr/fn"
+  },
+  {
+    "code": "function_not_allowed",
+    "path": "/transforms/1/aggregate/0/type"
+  }
+]

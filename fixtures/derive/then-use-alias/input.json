@@ -1,0 +1,28 @@
+{
+  "source": "employees",
+  "transforms": [
+    {
+      "derive": [
+        {
+          "alias": "yearly",
+          "expr": {
+            "op": "*",
+            "args": [
+              {
+                "field": "salary"
+              },
+              12
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "filter": {
+        "field": "yearly",
+        "operator": ">",
+        "value": 100000
+      }
+    }
+  ]
+}

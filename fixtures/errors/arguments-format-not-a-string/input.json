@@ -1,0 +1,23 @@
+{
+  "source": "employees",
+  "transforms": [
+    {
+      "derive": [
+        {
+          "alias": "result",
+          "expr": {
+            "fn": "format_date",
+            "args": [
+              {
+                "field": "a"
+              },
+              {
+                "field": "b"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

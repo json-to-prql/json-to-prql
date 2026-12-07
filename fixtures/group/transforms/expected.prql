@@ -1,0 +1,2 @@
+from employees
+group {this.department} (aggregate {avg_salary = average this.salary})

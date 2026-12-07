@@ -1,0 +1,25 @@
+{
+  "source": "employees",
+  "transforms": [
+    {
+      "aggregate": [
+        {
+          "alias": "with_email",
+          "type": "sum",
+          "expr": {
+            "case": [
+              {
+                "when": {
+                  "field": "email",
+                  "operator": "is_not_null"
+                },
+                "then": 1
+              }
+            ],
+            "else": 0
+          }
+        }
+      ]
+    }
+  ]
+}

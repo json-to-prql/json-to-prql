@@ -1,0 +1,6 @@
+{
+  "policy": {
+    "max_take": 100,
+    "clamp_take": true
+  }
+}

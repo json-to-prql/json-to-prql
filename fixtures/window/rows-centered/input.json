@@ -1,0 +1,29 @@
+{
+  "source": "prices",
+  "transforms": [
+    {
+      "sort": [
+        "day"
+      ]
+    },
+    {
+      "window": {
+        "rows": {
+          "preceding": 1,
+          "following": 1
+        }
+      },
+      "transforms": [
+        {
+          "derive": [
+            {
+              "alias": "total",
+              "type": "sum",
+              "field": "price"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

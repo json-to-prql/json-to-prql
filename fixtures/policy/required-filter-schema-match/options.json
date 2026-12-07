@@ -1,0 +1,15 @@
+{
+  "policy": {
+    "required_filters": [
+      {
+        "table": "employees",
+        "schema": "hr",
+        "filter": {
+          "field": "tenant_id",
+          "operator": "==",
+          "value": 42
+        }
+      }
+    ]
+  }
+}

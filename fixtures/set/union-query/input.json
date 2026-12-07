@@ -1,0 +1,22 @@
+{
+  "source": "employees",
+  "transforms": [
+    {
+      "select": [
+        "email"
+      ]
+    },
+    {
+      "union": {
+        "source": "leads",
+        "transforms": [
+          {
+            "select": [
+              "email"
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

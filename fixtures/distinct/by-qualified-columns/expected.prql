@@ -1,0 +1,2 @@
+from e = employees
+group {e.country, e.city} (take 1)

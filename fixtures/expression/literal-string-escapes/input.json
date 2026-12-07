@@ -1,0 +1,13 @@
+{
+  "source": "employees",
+  "transforms": [
+    {
+      "derive": [
+        {
+          "alias": "result",
+          "expr": "say \"hi\"\\ tab\there\nnew\rline \u0001 "
+        }
+      ]
+    }
+  ]
+}

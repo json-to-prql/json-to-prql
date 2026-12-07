@@ -1,0 +1,2 @@
+from employees
+join d = departments (this.department_id == that.id && this.tenant_id == that.tenant_id)

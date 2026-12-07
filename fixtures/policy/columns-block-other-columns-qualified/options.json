@@ -1,0 +1,21 @@
+{
+  "policy": {
+    "allowed_sources": [
+      {
+        "table": "employees",
+        "columns": [
+          "id",
+          "name",
+          "department_id"
+        ]
+      },
+      {
+        "table": "departments",
+        "columns": [
+          "id",
+          "title"
+        ]
+      }
+    ]
+  }
+}

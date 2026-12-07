@@ -1,0 +1,26 @@
+{
+  "source": {
+    "table": "employees",
+    "alias": "e"
+  },
+  "transforms": [
+    {
+      "derive": [
+        {
+          "alias": "label",
+          "expr": {
+            "concat": [
+              {
+                "field": "e.first name"
+              },
+              "-",
+              {
+                "field": "id"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

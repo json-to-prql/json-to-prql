@@ -1,0 +1,13 @@
+{
+  "source": "employees",
+  "transforms": [
+    {
+      "window": {},
+      "transforms": [
+        {
+          "take": 1
+        }
+      ]
+    }
+  ]
+}

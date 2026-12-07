@@ -1,0 +1,13 @@
+{
+  "source": "employees",
+  "transforms": [
+    {
+      "derive": [
+        {
+          "alias": "wage",
+          "field": "salary"
+        }
+      ]
+    }
+  ]
+}

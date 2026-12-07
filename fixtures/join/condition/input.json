@@ -1,0 +1,31 @@
+{
+  "source": {
+    "table": "employees",
+    "alias": "e"
+  },
+  "transforms": [
+    {
+      "join": "departments",
+      "alias": "d",
+      "side": "left",
+      "on": {
+        "and": [
+          {
+            "field": "e.department_id",
+            "operator": "==",
+            "value": {
+              "field": "d.id"
+            }
+          },
+          {
+            "field": "e.hired_at",
+            "operator": ">",
+            "value": {
+              "field": "d.created_at"
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

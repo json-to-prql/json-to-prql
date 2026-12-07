@@ -1,0 +1,19 @@
+{
+  "source": "employees",
+  "transforms": [
+    {
+      "filter": {
+        "field": "price",
+        "operator": "between",
+        "value": [
+          {
+            "field": "min_price"
+          },
+          {
+            "field": "max_price"
+          }
+        ]
+      }
+    }
+  ]
+}

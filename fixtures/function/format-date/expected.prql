@@ -1,0 +1,2 @@
+from employees
+derive {result = (this.created_at | date.to_text "%Y-%m-%d")}

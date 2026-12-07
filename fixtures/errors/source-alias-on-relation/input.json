@@ -1,0 +1,14 @@
+{
+  "source": "employees",
+  "transforms": [
+    {
+      "join": {
+        "table": "departments",
+        "alias": "d"
+      },
+      "using": [
+        "id"
+      ]
+    }
+  ]
+}

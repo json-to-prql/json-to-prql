@@ -1,0 +1,6 @@
+[
+  {
+    "code": "duplicate_column_name",
+    "path": "/transforms/0/aggregate/0"
+  }
+]

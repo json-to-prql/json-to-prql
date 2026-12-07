@@ -1,0 +1,3 @@
+from employees
+select {this.id, this.name, this.department_id}
+filter (this.name | text.starts_with "A")

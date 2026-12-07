@@ -1,0 +1,10 @@
+{
+  "source": "type",
+  "transforms": [
+    {
+      "select": [
+        "id"
+      ]
+    }
+  ]
+}

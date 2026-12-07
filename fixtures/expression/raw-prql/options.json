@@ -1,0 +1,5 @@
+{
+  "policy": {
+    "allow_raw_prql": true
+  }
+}

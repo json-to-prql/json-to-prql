@@ -1,0 +1,16 @@
+{
+  "source": "employees",
+  "transforms": [
+    {
+      "filter": {
+        "not": {
+          "field": "country",
+          "operator": "not_in",
+          "value": [
+            "BR"
+          ]
+        }
+      }
+    }
+  ]
+}

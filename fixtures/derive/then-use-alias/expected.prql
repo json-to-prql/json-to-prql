@@ -1,0 +1,3 @@
+from employees
+derive {yearly = this.salary * 12}
+filter this.yearly > 100000

@@ -1,0 +1,23 @@
+{
+  "source": "employees",
+  "transforms": [
+    {
+      "derive": [
+        {
+          "alias": "result",
+          "expr": {
+            "concat": [
+              {
+                "field": "first_name"
+              },
+              " ",
+              {
+                "field": "last_name"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

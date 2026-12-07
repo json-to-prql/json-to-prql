@@ -1,0 +1,19 @@
+{
+  "description": "PRQL keywords. An identifier segment equal to one of them is emitted between backticks. `forbidden` names are rejected everywhere.",
+  "keywords": [
+    "prql",
+    "let",
+    "into",
+    "case",
+    "type",
+    "enum",
+    "func",
+    "module",
+    "import",
+    "internal",
+    "true",
+    "false",
+    "null"
+  ],
+  "forbidden": ["this", "that", "*"]
+}

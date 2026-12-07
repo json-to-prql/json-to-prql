@@ -1,0 +1,28 @@
+{
+  "source": "orders",
+  "transforms": [
+    {
+      "aggregate": [
+        {
+          "alias": "total",
+          "type": "count"
+        },
+        {
+          "alias": "revenue",
+          "type": "sum",
+          "expr": {
+            "op": "*",
+            "args": [
+              {
+                "field": "price"
+              },
+              {
+                "field": "qty"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

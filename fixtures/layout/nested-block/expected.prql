@@ -1,0 +1,5 @@
+from employees
+group {this.a} (
+  sort {this.b}
+  take 1
+)

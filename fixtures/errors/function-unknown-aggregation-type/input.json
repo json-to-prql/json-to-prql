@@ -1,0 +1,14 @@
+{
+  "source": "employees",
+  "transforms": [
+    {
+      "aggregate": [
+        {
+          "alias": "m",
+          "type": "median",
+          "field": "a"
+        }
+      ]
+    }
+  ]
+}

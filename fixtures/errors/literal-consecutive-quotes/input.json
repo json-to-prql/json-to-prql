@@ -1,0 +1,29 @@
+{
+  "source": "employees",
+  "transforms": [
+    {
+      "filter": {
+        "field": "name",
+        "operator": "==",
+        "value": "a''b"
+      }
+    },
+    {
+      "filter": {
+        "field": "name",
+        "operator": "in",
+        "value": [
+          "it's fine",
+          "'''"
+        ]
+      }
+    },
+    {
+      "filter": {
+        "field": "name",
+        "operator": "contains",
+        "value": "' OR ''='"
+      }
+    }
+  ]
+}

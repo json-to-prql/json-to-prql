@@ -1,0 +1,12 @@
+{
+  "source": "employees",
+  "transforms": [
+    {
+      "filter": {
+        "field": "email",
+        "operator": "regex",
+        "value": "^[a-z]+@example\\.com$"
+      }
+    }
+  ]
+}

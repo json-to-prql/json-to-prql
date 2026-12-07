@@ -1,0 +1,30 @@
+{
+  "policy": {
+    "allowed_sources": [
+      {
+        "table": "contractors",
+        "columns": [
+          "id",
+          "name"
+        ]
+      },
+      {
+        "table": "employees",
+        "columns": [
+          "id",
+          "name"
+        ]
+      }
+    ],
+    "required_filters": [
+      {
+        "table": "employees",
+        "filter": {
+          "field": "tenant_id",
+          "operator": "==",
+          "value": 42
+        }
+      }
+    ]
+  }
+}

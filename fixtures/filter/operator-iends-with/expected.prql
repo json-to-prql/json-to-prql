@@ -1,0 +1,2 @@
+from employees
+filter (this.name | text.lower | text.ends_with (text.lower "ana"))

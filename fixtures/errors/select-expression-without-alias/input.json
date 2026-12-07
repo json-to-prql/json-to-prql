@@ -1,0 +1,20 @@
+{
+  "source": "employees",
+  "transforms": [
+    {
+      "select": [
+        {
+          "expr": {
+            "op": "+",
+            "args": [
+              {
+                "field": "a"
+              },
+              1
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

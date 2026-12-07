@@ -1,0 +1,3 @@
+from employees
+select {this.id, this.name, this.department_id}
+select {this.name, this.salary}

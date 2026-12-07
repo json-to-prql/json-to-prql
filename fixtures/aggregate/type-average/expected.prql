@@ -1,0 +1,2 @@
+from metrics
+aggregate {result = average this.value}

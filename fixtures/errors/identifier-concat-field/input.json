@@ -1,0 +1,39 @@
+{
+  "source": "employees",
+  "transforms": [
+    {
+      "derive": [
+        {
+          "alias": "a",
+          "expr": {
+            "concat": [
+              {
+                "field": "say \"hi\""
+              }
+            ]
+          }
+        },
+        {
+          "alias": "b",
+          "expr": {
+            "concat": [
+              {
+                "field": "{x}"
+              }
+            ]
+          }
+        },
+        {
+          "alias": "c",
+          "expr": {
+            "concat": [
+              {
+                "field": "first name"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

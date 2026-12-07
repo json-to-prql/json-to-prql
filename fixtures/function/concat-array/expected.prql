@@ -1,0 +1,2 @@
+from employees
+aggregate {result = concat_array this.value}

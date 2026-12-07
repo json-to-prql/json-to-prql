@@ -1,0 +1,13 @@
+{
+  "source": {
+    "table": "*"
+  },
+  "transforms": [
+    {
+      "select": [
+        "*",
+        "employees.*"
+      ]
+    }
+  ]
+}

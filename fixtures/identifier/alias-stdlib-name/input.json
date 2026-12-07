@@ -1,0 +1,28 @@
+{
+  "source": "events",
+  "transforms": [
+    {
+      "group": [
+        "kind"
+      ],
+      "aggregate": [
+        {
+          "alias": "count",
+          "type": "count"
+        },
+        {
+          "alias": "sum",
+          "type": "sum",
+          "field": "value"
+        }
+      ]
+    },
+    {
+      "filter": {
+        "field": "count",
+        "operator": ">",
+        "value": 1
+      }
+    }
+  ]
+}

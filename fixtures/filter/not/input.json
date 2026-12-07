@@ -1,0 +1,14 @@
+{
+  "source": "employees",
+  "transforms": [
+    {
+      "filter": {
+        "not": {
+          "field": "status",
+          "operator": "==",
+          "value": "banned"
+        }
+      }
+    }
+  ]
+}

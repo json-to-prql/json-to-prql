@@ -1,0 +1,2 @@
+from employees
+derive {result = date.diff day this.created_at this.closed_at}

@@ -1,0 +1,2 @@
+from employees
+derive {level = case [this.salary >= 10000 => "alta"]}

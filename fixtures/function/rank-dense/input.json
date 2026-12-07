@@ -1,0 +1,27 @@
+{
+  "source": "employees",
+  "transforms": [
+    {
+      "group": [
+        "department"
+      ],
+      "transforms": [
+        {
+          "sort": [
+            "-salary"
+          ]
+        },
+        {
+          "derive": [
+            {
+              "alias": "result",
+              "expr": {
+                "fn": "rank_dense"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
