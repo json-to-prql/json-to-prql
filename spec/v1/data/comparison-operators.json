@@ -1,0 +1,74 @@
+[
+  {
+    "operator": "==",
+    "value": "expr"
+  },
+  {
+    "operator": "!=",
+    "value": "expr"
+  },
+  {
+    "operator": ">",
+    "value": "expr"
+  },
+  {
+    "operator": ">=",
+    "value": "expr"
+  },
+  {
+    "operator": "<",
+    "value": "expr"
+  },
+  {
+    "operator": "<=",
+    "value": "expr"
+  },
+  {
+    "operator": "in",
+    "value": "list"
+  },
+  {
+    "operator": "not_in",
+    "value": "list"
+  },
+  {
+    "operator": "between",
+    "value": "range"
+  },
+  {
+    "operator": "is_null",
+    "value": "none"
+  },
+  {
+    "operator": "is_not_null",
+    "value": "none"
+  },
+  {
+    "operator": "contains",
+    "value": "string"
+  },
+  {
+    "operator": "starts_with",
+    "value": "string"
+  },
+  {
+    "operator": "ends_with",
+    "value": "string"
+  },
+  {
+    "operator": "icontains",
+    "value": "string"
+  },
+  {
+    "operator": "istarts_with",
+    "value": "string"
+  },
+  {
+    "operator": "iends_with",
+    "value": "string"
+  },
+  {
+    "operator": "regex",
+    "value": "string"
+  }
+]
