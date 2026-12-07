@@ -1,0 +1,59 @@
+[project]
+name = "json-to-prql"
+version = "0.1.0"
+description = "Turn a JSON query document into PRQL."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.10"
+dependencies = []
+keywords = ["prql", "json", "query", "sql", "query-builder"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Programming Language :: Python :: 3.15",
+    "Topic :: Database",
+    "Typing :: Typed",
+]
+
+[project.urls]
+Homepage = "https://github.com/json-to-prql/json-to-prql/tree/main/packages/python#readme"
+Repository = "https://github.com/json-to-prql/json-to-prql"
+Issues = "https://github.com/json-to-prql/json-to-prql/issues"
+Changelog = "https://github.com/json-to-prql/json-to-prql/blob/main/packages/python/CHANGELOG.md"
+
+[dependency-groups]
+dev = ["mypy>=1.18", "pytest>=8.4", "ruff>=0.14"]
+
+[build-system]
+requires = ["uv_build>=0.13.7,<0.14.0"]
+build-backend = "uv_build"
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+# Written by `pnpm generate`; the generator owns their layout.
+extend-exclude = ["src/json_to_prql/_generated"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "C4", "SIM", "PIE", "RET", "RUF", "PT", "N"]
+# The text is rejected as a whole: the tests have no message to match.
+ignore = ["PT011"]
+
+[tool.mypy]
+strict = true
+python_version = "3.10"
+files = ["src", "tests", "scripts"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = ["--strict-markers", "--strict-config"]
+xfail_strict = true
