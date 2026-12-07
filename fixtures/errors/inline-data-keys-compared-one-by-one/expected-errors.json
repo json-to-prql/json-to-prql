@@ -1,0 +1,10 @@
+[
+  {
+    "code": "invalid_identifier",
+    "path": "/source/records/0/a\u0000b"
+  },
+  {
+    "code": "invalid_document",
+    "path": "/source/records/1"
+  }
+]
