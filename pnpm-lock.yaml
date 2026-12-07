@@ -134,6 +134,10 @@ importers:
         specifier: 5.1.2
         version: 5.1.2(@types/node@26.6.11)(vite@8.4.1(@types/node@26.6.11))
 
+  packages/js: {}
+
+  packages/types: {}
+
 packages:
 
   '@apidevtools/json-schema-ref-parser@11.9.3':
