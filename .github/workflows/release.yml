@@ -1,0 +1,69 @@
+name: Release
+
+# Publishes a package to npm when the version in its package.json is not on npm yet, then tags
+# the commit. Releasing is: change the version, merge to main.
+# Run it by hand (workflow_dispatch) for a dry run that publishes nothing.
+on:
+  push:
+    branches: [main]
+    paths:
+      - "packages/*/package.json"
+  workflow_dispatch:
+
+permissions:
+  contents: write # push the release tag
+  id-token: write # npm trusted publishing (OIDC) and provenance
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  release:
+    name: ${{ matrix.package }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        package: [types, js]
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+      - uses: pnpm/action-setup@fc06bc1257f339d1d5d8b3a19a8cae5388b55320 # v5
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: 24
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Check whether this version is already on npm
+        id: version
+        working-directory: packages/${{ matrix.package }}
+        run: |
+          name="$(node -p "require('./package.json').name")"
+          version="$(node -p "require('./package.json').version")"
+          echo "tag=${{ matrix.package }}/v$version" >> "$GITHUB_OUTPUT"
+          if npm view "$name@$version" version > /dev/null 2>&1; then
+            echo "$name@$version is already published"
+            echo "new=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "$name@$version is not published yet"
+            echo "new=true" >> "$GITHUB_OUTPUT"
+          fi
+      - run: pnpm check
+      - run: pnpm --filter ./packages/${{ matrix.package }} run typecheck
+      - run: pnpm --filter ./packages/${{ matrix.package }} run test
+      - run: pnpm --filter ./packages/${{ matrix.package }} run build
+      - run: node tools/check-package.mjs packages/${{ matrix.package }}
+      - run: npm install --global npm@latest
+      - name: Dry run
+        if: github.event_name == 'workflow_dispatch'
+        working-directory: packages/${{ matrix.package }}
+        run: npm publish --dry-run
+      - name: Publish
+        if: github.event_name == 'push' && steps.version.outputs.new == 'true'
+        working-directory: packages/${{ matrix.package }}
+        run: npm publish
+      - name: Tag the release
+        if: github.event_name == 'push' && steps.version.outputs.new == 'true'
+        run: |
+          git tag "${{ steps.version.outputs.tag }}"
+          git push origin "${{ steps.version.outputs.tag }}"
