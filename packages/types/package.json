@@ -1,6 +1,6 @@
 {
   "name": "@json-to-prql/types",
-  "version": "0.1.0",
+  "version": "0.0.0",
   "description": "TypeScript types and constants for the json-to-prql document format, generated from its JSON Schema.",
   "license": "MIT",
   "repository": {
@@ -42,8 +42,7 @@
     "LICENSE"
   ],
   "publishConfig": {
-    "access": "public",
-    "provenance": true
+    "access": "public"
   },
   "scripts": {
     "build": "tsdown",

@@ -1,6 +1,6 @@
 {
   "name": "json-to-prql",
-  "version": "0.1.0",
+  "version": "0.0.0",
   "description": "Turn a JSON query document into PRQL. Reference implementation of the json-to-prql spec.",
   "license": "MIT",
   "repository": {
@@ -45,8 +45,7 @@
     "node": ">=18"
   },
   "publishConfig": {
-    "access": "public",
-    "provenance": true
+    "access": "public"
   },
   "scripts": {
     "build": "tsdown",
