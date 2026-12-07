@@ -1,0 +1,20 @@
+{
+  "$schema": "https://unpkg.com/@changesets/config@4.0.1/schema.json",
+  "baseBranch": "main",
+  "access": "public",
+  "format": false,
+  "changelog": ["@changesets/changelog-github", { "repo": "json-to-prql/json-to-prql" }],
+  "commit": false,
+  "ignore": [],
+  "fixed": [["json-to-prql", "@json-to-prql/types"]],
+  "linked": [],
+  "updateInternalDependencies": "patch",
+  "changedFilePatterns": [
+    "src/**",
+    "package.json",
+    "README.md",
+    "LICENSE",
+    "tsdown.config.ts",
+    "tsconfig*.json"
+  ]
+}

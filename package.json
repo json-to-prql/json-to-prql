@@ -16,10 +16,14 @@
     "fixtures:bless": "pnpm --filter json-to-prql build && node tools/bless-fixtures.mjs",
     "check:spec": "node tools/check-spec.mjs",
     "check:fixtures": "node tools/check-fixtures.mjs",
-    "check": "pnpm check:spec && pnpm check:fixtures"
+    "check": "pnpm check:spec && pnpm check:fixtures",
+    "changeset": "changeset",
+    "release:version": "changeset version"
   },
   "devDependencies": {
     "@biomejs/biome": "2.6.10",
+    "@changesets/changelog-github": "1.0.1",
+    "@changesets/cli": "3.0.3",
     "@types/node": "26.6.11",
     "ajv": "8.20.0",
     "json-schema-to-typescript": "16.0.0",

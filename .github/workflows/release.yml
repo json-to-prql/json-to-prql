@@ -1,69 +1,126 @@
 name: Release
 
-# Publishes a package to npm when the version in its package.json is not on npm yet, then tags
-# the commit. Releasing is: change the version, merge to main.
-# Run it by hand (workflow_dispatch) for a dry run that publishes nothing.
+# Changesets versions the packages and npm trusted publishing (OIDC) publishes them.
+# On every push to main, "select-mode" decides what to do:
+#
+#   version   changesets are pending: opens or updates the "Version Packages" pull request, which
+#             bumps the versions and writes the changelogs.
+#   publish   no changeset, and a version npm does not have yet (the Version Packages pull request
+#             was merged): builds, packs and checks the packages, publishes them with provenance,
+#             then pushes the git tags and creates the GitHub releases.
+#   none      nothing to release.
+#
+# Do not rename this file or the "npm" environment of the publish job: npm trusts the publisher
+# by this repository, this filename and that environment. See RELEASING.md.
 on:
   push:
     branches: [main]
-    paths:
-      - "packages/*/package.json"
-  workflow_dispatch:
 
-permissions:
-  contents: write # push the release tag
-  id-token: write # npm trusted publishing (OIDC) and provenance
-
-concurrency:
-  group: release
-  cancel-in-progress: false
+permissions: {}
 
 jobs:
-  release:
-    name: ${{ matrix.package }}
+  select-mode:
+    name: Select mode
+    if: github.repository == 'json-to-prql/json-to-prql'
     runs-on: ubuntu-latest
-    strategy:
-      fail-fast: false
-      matrix:
-        package: [types, js]
+    permissions:
+      contents: read
+    outputs:
+      mode: ${{ steps.select-mode.outputs.mode }}
+      publish-plan-artifact-id: ${{ steps.select-mode.outputs.publish-plan-artifact-id }}
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
       - uses: pnpm/action-setup@fc06bc1257f339d1d5d8b3a19a8cae5388b55320 # v5
       - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
         with:
           node-version: 24
-          cache: pnpm
       - run: pnpm install --frozen-lockfile
-      - name: Check whether this version is already on npm
-        id: version
-        working-directory: packages/${{ matrix.package }}
-        run: |
-          name="$(node -p "require('./package.json').name")"
-          version="$(node -p "require('./package.json').version")"
-          echo "tag=${{ matrix.package }}/v$version" >> "$GITHUB_OUTPUT"
-          if npm view "$name@$version" version > /dev/null 2>&1; then
-            echo "$name@$version is already published"
-            echo "new=false" >> "$GITHUB_OUTPUT"
-          else
-            echo "$name@$version is not published yet"
-            echo "new=true" >> "$GITHUB_OUTPUT"
-          fi
+      - name: Select the Changesets mode
+        id: select-mode
+        uses: changesets/action/select-mode@ae32849d5ba541f9ae29e40e22a623bc13562f51 # v2.1.2
+
+  version:
+    name: Version Packages PR
+    needs: select-mode
+    if: needs.select-mode.outputs.mode == 'version'
+    runs-on: ubuntu-latest
+    concurrency:
+      group: release-version-${{ github.ref }}
+      cancel-in-progress: true
+    permissions:
+      contents: write # commit the version changes to the changeset-release/main branch
+      pull-requests: write # open or update the Version Packages pull request
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: pnpm/action-setup@fc06bc1257f339d1d5d8b3a19a8cae5388b55320 # v5
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: 24
+      - run: pnpm install --frozen-lockfile
+      - name: Version the packages
+        uses: changesets/action/version@ae32849d5ba541f9ae29e40e22a623bc13562f51 # v2.1.2
+        with:
+          script: pnpm release:version
+
+  pack:
+    name: Pack
+    needs: select-mode
+    if: needs.select-mode.outputs.mode == 'publish'
+    runs-on: ubuntu-latest
+    concurrency:
+      group: release-pack-${{ github.sha }}
+      cancel-in-progress: false
+    permissions:
+      contents: read
+    outputs:
+      pack-dir-artifact-id: ${{ steps.pack.outputs.pack-dir-artifact-id }}
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: pnpm/action-setup@fc06bc1257f339d1d5d8b3a19a8cae5388b55320 # v5
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: 24
+      - run: pnpm install --frozen-lockfile
       - run: pnpm check
-      - run: pnpm --filter ./packages/${{ matrix.package }} run typecheck
-      - run: pnpm --filter ./packages/${{ matrix.package }} run test
-      - run: pnpm --filter ./packages/${{ matrix.package }} run build
-      - run: node tools/check-package.mjs packages/${{ matrix.package }}
-      - run: npm install --global npm@latest
-      - name: Dry run
-        if: github.event_name == 'workflow_dispatch'
-        working-directory: packages/${{ matrix.package }}
-        run: npm publish --dry-run
-      - name: Publish
-        if: github.event_name == 'push' && steps.version.outputs.new == 'true'
-        working-directory: packages/${{ matrix.package }}
-        run: npm publish
-      - name: Tag the release
-        if: github.event_name == 'push' && steps.version.outputs.new == 'true'
-        run: |
-          git tag "${{ steps.version.outputs.tag }}"
-          git push origin "${{ steps.version.outputs.tag }}"
+      - run: pnpm typecheck
+      - run: pnpm test
+      - run: pnpm build
+      - run: node tools/check-package.mjs packages/types
+      - run: node tools/check-package.mjs packages/js
+      - name: Pack the packages
+        id: pack
+        uses: changesets/action/pack@ae32849d5ba541f9ae29e40e22a623bc13562f51 # v2.1.2
+        with:
+          publish-plan-artifact-id: ${{ needs.select-mode.outputs.publish-plan-artifact-id }}
+
+  publish:
+    name: Publish
+    needs: pack
+    runs-on: ubuntu-latest
+    environment: npm
+    concurrency:
+      group: release-publish-${{ github.sha }}
+      cancel-in-progress: false
+    permissions:
+      contents: write # push the git tags and create the GitHub releases
+      id-token: write # npm trusted publishing (OIDC), with provenance
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: pnpm/action-setup@fc06bc1257f339d1d5d8b3a19a8cae5388b55320 # v5
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: 24
+      - name: Install the release tools
+        run: pnpm install --frozen-lockfile --ignore-scripts --filter "{.}"
+      - name: Publish the packages
+        uses: changesets/action/publish@ae32849d5ba541f9ae29e40e22a623bc13562f51 # v2.1.2
+        with:
+          pack-dir-artifact-id: ${{ needs.pack.outputs.pack-dir-artifact-id }}
