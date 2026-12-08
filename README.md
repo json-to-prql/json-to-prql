@@ -11,7 +11,58 @@ validate it and generate PRQL. Compiling PRQL to SQL is **not** part of this pro
 official [`prqlc`](https://prql-lang.org/book/project/bindings/index.html) of your language and
 pick the SQL dialect there.
 
-> Status: version 0.x. The format may still change and nothing is published yet.
+[![npm](https://img.shields.io/npm/v/@json-to-prql/core?label=npm)](https://www.npmjs.com/package/@json-to-prql/core)
+[![PyPI](https://img.shields.io/pypi/v/json-to-prql?label=pypi)](https://pypi.org/project/json-to-prql/)
+[![crates.io](https://img.shields.io/crates/v/json-to-prql?label=crates.io)](https://crates.io/crates/json-to-prql)
+[![CI](https://github.com/json-to-prql/json-to-prql/actions/workflows/ci.yml/badge.svg)](https://github.com/json-to-prql/json-to-prql/actions/workflows/ci.yml)
+
+> Status: published for JavaScript/TypeScript, Python and Rust. The version is `0.x`: the format
+> may still change before `1.0`.
+
+## Quick start
+
+Install the library of your back end and call it with the document the front end sent. Each
+library has the same two functions: one validates, one validates and returns the PRQL.
+
+**JavaScript / TypeScript**
+
+```sh
+npm install @json-to-prql/core
+```
+
+```ts
+import { toPrql } from "@json-to-prql/core";
+
+const prql = toPrql({ source: "employees", transforms: [{ take: 10 }] });
+```
+
+**Python**
+
+```sh
+pip install json-to-prql
+```
+
+```python
+from json_to_prql import to_prql
+
+prql = to_prql({"source": "employees", "transforms": [{"take": 10}]})
+```
+
+**Rust**
+
+```sh
+cargo add json-to-prql serde_json
+```
+
+```rust
+use serde_json::json;
+
+let document = json!({ "source": "employees", "transforms": [{ "take": 10 }] });
+let prql = json_to_prql::to_prql(&document, None)?;
+```
+
+All three return the same text, `from employees` followed by `take 10`. Give it to `prqlc` to get
+the SQL of your database. The README of each package shows validation, errors and the policy.
 
 ## Example
 
@@ -54,6 +105,26 @@ take 10
 
 And `prqlc` turns it into SQL for your database.
 
+## The policy
+
+A document comes from the browser, so the back end decides what it may do. This document only asks
+for a sort; the policy allows two columns, isolates a tenant and limits the rows:
+
+<!-- options: {"policy":{"allowed_sources":[{"table":"employees","columns":["id","name"]}],"required_filters":[{"table":"employees","filter":{"field":"tenant_id","operator":"==","value":42}}],"default_take":100,"max_take":1000}} -->
+```json
+{ "source": "employees", "transforms": [{ "sort": ["name"] }] }
+```
+```prql
+from employees
+filter this.tenant_id == 42
+select {this.id, this.name}
+sort {this.name}
+take 100
+```
+
+The filter and the list of columns are added by the library, whatever the document says. A document
+that names another table is rejected, and `prqlc` refuses any column outside the list.
+
 ## Why not send PRQL or SQL from the front end?
 
 - **A contract you control.** The JSON format is small, versioned and documented. The internal AST
@@ -72,8 +143,8 @@ And `prqlc` turns it into SQL for your database.
 | Python                  | `json-to-prql`        | `pip install json-to-prql`        | [`packages/python`](packages/python/) |
 | Rust                    | `json-to-prql`        | `cargo add json-to-prql`          | [`packages/rust`](packages/rust/)     |
 
-Other languages will follow. Every implementation produces byte-identical PRQL, checked by a
-shared conformance suite.
+Every implementation produces byte-identical PRQL, checked by a shared conformance suite. Other
+languages are added when there is demand: open an issue to ask for one.
 
 ## Agent skills
 
