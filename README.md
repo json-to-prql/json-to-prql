@@ -19,6 +19,8 @@ pick the SQL dialect there.
 > Status: published for JavaScript/TypeScript, Python and Rust. The version is `0.x`: the format
 > may still change before `1.0`.
 
+https://github.com/user-attachments/assets/92d68498-89f5-4b1d-b73f-01d19eb01aa6
+
 ## Quick start
 
 Install the library of your back end and call it with the document the front end sent. Each
