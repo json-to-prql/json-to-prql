@@ -75,6 +75,16 @@ And `prqlc` turns it into SQL for your database.
 Other languages will follow. Every implementation produces byte-identical PRQL, checked by a
 shared conformance suite.
 
+## Agent skills
+
+If you use a coding agent (Claude Code, Codex, Cursor and others), install the
+[json-to-prql skills](https://github.com/json-to-prql/skills) and it will know the document format,
+how to build documents in a front end and how to receive them safely in a back end:
+
+```sh
+npx skills add json-to-prql/skills
+```
+
 ## Repository layout
 
 | Path                     | Content                                                      |
